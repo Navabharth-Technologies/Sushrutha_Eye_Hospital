@@ -72,7 +72,7 @@ const Contact = () => {
               Whether you are visiting for a routine check-up, specialist consultation, surgery-related care, or trauma and accident emergencies, we ensure a smooth and supportive experience from the moment you contact us.
             </p>
           </div>
-          <div className="contact-image-wrapper" style={{ animation: 'fadeIn 1s ease 0.8s forwards', opacity: 0 }}>
+          <div className="contact-hero-image" style={{ animation: 'fadeIn 1s ease 0.8s forwards', opacity: 0 }}>
             <img src={process.env.PUBLIC_URL + "/images/contact_hero.jpg"} alt="Northwest Hospital Reception" />
           </div>
         </div>

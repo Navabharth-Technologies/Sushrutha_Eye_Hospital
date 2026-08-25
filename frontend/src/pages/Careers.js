@@ -90,7 +90,7 @@ const Careers = () => {
                 </div>
               </div>
             </div>
-            <div className="cta-image-wrapper">
+            <div className="career-apply-image">
               <img src={process.env.PUBLIC_URL + "/images/career_apply.jpg"} alt="Healthcare professionals" />
               <div className="career-image-overlay">
                 <div className="career-stat">
