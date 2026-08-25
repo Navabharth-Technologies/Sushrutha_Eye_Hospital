@@ -83,7 +83,7 @@ const SurgicalSpecialities = () => {
               <div key={spec.id} className="surgical-card">
                 <div className="surgical-card-img-placeholder">
                   {spec.image ? (
-                    <img src={spec.image} alt={spec.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={process.env.PUBLIC_URL + spec.image} alt={spec.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
                     <span className="placeholder-text">Image Pending</span>
                   )}

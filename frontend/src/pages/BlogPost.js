@@ -57,7 +57,7 @@ const BlogPost = () => {
           {/* Main Content */}
           <main className="post-main">
             <div className="post-featured-image">
-              <img src={post.image} alt={post.title} />
+              <img src={process.env.PUBLIC_URL + post.image} alt={post.title} />
             </div>
             
             <article className="post-body" dangerouslySetInnerHTML={{ __html: post.content }} />
@@ -84,7 +84,7 @@ const BlogPost = () => {
                 .slice(0, 2)
                 .map(([key, relatedPost]) => (
                   <div className="related-item" key={key}>
-                    <div className="related-thumb" style={{ backgroundImage: `url(${relatedPost.image})` }}></div>
+                    <div className="related-thumb" style={{ backgroundImage: `url(${process.env.PUBLIC_URL + relatedPost.image})` }}></div>
                     <div className="related-info">
                       <span className="related-cat">{relatedPost.category}</span>
                       <h4><Link to={`/blogs/${key}`}>{relatedPost.title}</Link></h4>

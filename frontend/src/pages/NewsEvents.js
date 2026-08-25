@@ -21,7 +21,7 @@ const NewsEvents = () => {
             {newsEventsData.inauguration.map((item) => (
               <Tilt key={item.id} tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.02} transitionSpeed={1500} glareEnable={true} glareMaxOpacity={0.3} glareBorderRadius="12px">
                 <div className="gallery-item">
-                  <img src={item.image} alt={item.alt} />
+                  <img src={process.env.PUBLIC_URL + item.image} alt={item.alt} />
                 </div>
               </Tilt>
             ))}
@@ -35,7 +35,7 @@ const NewsEvents = () => {
             {newsEventsData.events.map((item) => (
               <Tilt key={item.id} tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.02} transitionSpeed={1500} glareEnable={true} glareMaxOpacity={0.3} glareBorderRadius="12px">
                 <div className="gallery-item">
-                  <img src={item.image} alt={item.alt} />
+                  <img src={process.env.PUBLIC_URL + item.image} alt={item.alt} />
                 </div>
               </Tilt>
             ))}

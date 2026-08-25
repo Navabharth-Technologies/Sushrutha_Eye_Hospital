@@ -64,7 +64,7 @@ const Blogs = () => {
               <Tilt key={blog.id} tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.02} transitionSpeed={1500} glareEnable={true} glareMaxOpacity={0.2} glareBorderRadius="12px">
                 <article className="blog-card">
                   <div className="blog-card-image-wrapper">
-                    <img src={blog.image} alt={blog.title} className="blog-card-img" />
+                    <img src={process.env.PUBLIC_URL + blog.image} alt={blog.title} className="blog-card-img" />
                     <div className="blog-category">{blog.category}</div>
                   </div>
                   <div className="blog-card-content">

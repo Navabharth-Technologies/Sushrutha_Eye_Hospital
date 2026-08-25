@@ -11,7 +11,7 @@ const DoctorsSupport = () => {
           <div className="support-image-wrapper">
             <div className="support-image-container">
               <img 
-                src="/images/expert_care.jpg" 
+                src={process.env.PUBLIC_URL + "/images/expert_care.jpg"} 
                 alt="Expert Care Consultation" 
                 className="support-image"
               />

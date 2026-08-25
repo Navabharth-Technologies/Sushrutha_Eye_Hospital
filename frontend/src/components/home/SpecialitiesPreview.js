@@ -81,7 +81,7 @@ const SpecialitiesPreview = ({ onBookAppointment }) => {
           {featuredSpecialities.map(spec => (
             <Link to={`/specialities/${spec.id}`} key={spec.id} className="speciality-image-card">
               <div className="speciality-img-wrapper">
-                <img src={spec.image} alt={spec.name} className="speciality-img" />
+                <img src={process.env.PUBLIC_URL + spec.image} alt={spec.name} className="speciality-img" />
                 <div className="speciality-img-overlay"></div>
               </div>
               <div className="speciality-card-content">
