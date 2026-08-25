@@ -557,3 +557,14 @@
     padding: 1rem 0;
   }
 }
+
+@media (max-width: 480px) {
+  .emergency-hero-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .emergency-hero-ctas .btn-primary-em,
+  .emergency-hero-ctas .btn-secondary-em {
+    width: 100%;
+  }
+}
