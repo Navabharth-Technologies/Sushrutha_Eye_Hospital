@@ -8,12 +8,12 @@ const DoctorCard = ({ doctor, onBookAppointment }) => {
     <div className="doctor-card">
       <div className="doctor-image-wrapper">
         <img 
-          src={`/images/doctors/${doctor.imageName}`} 
+          src={process.env.PUBLIC_URL + `/images/doctors/${doctor.imageName}`} 
           alt={doctor.name} 
           className="doctor-image"
           onError={(e) => {
             e.target.onerror = null;
-            e.target.src = '/images/placeholder-doctor.jpg'; // Fallback
+            e.target.src = process.env.PUBLIC_URL + '/images/placeholder-doctor.jpg'; // Fallback
           }}
         />
         <div className="doctor-specialty-badge">

@@ -48,12 +48,12 @@ const DoctorProfile = () => {
           <div className="hero-glass-container">
             <div className="glass-image-wrapper">
               <img 
-                src={`/images/doctors/${doctor.imageName}`} 
+                src={process.env.PUBLIC_URL + `/images/doctors/${doctor.imageName}`} 
                 alt={doctor.name} 
                 className="glass-main-image"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = '/images/placeholder-doctor.jpg';
+                  e.target.src = process.env.PUBLIC_URL + '/images/placeholder-doctor.jpg';
                 }}
               />
             </div>
