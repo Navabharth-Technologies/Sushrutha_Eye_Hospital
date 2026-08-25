@@ -1,10 +1,10 @@
 .hero-section {
   position: relative;
-  min-height: 85vh;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
-  padding-top: 140px; /* Force space for header at the top */
-  padding-bottom: 120px; /* Space at the bottom */
+  padding-top: 100px; /* Space for header */
+  padding-bottom: 80px; /* Space for stats */
 }
 
 .hero-bg-accent {
@@ -57,7 +57,7 @@
   text-align: left;
   margin-left: 0;
   padding-left: 0;
-  padding-bottom: 60px; /* Add padding to prevent buttons from hitting stats bar */
+  padding-bottom: 40px; 
   animation: fadeUp 0.8s ease-out forwards;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .hero-title {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   line-height: 1.2;
   color: white;
   margin-bottom: 16px;
@@ -185,6 +185,16 @@
 
 /* Responsive */
 @media (min-width: 768px) {
+  .hero-section {
+    min-height: 85vh;
+    padding-top: 140px;
+    padding-bottom: 120px;
+  }
+
+  .hero-content {
+    padding-bottom: 60px;
+  }
+  
   .hero-stats-container {
     position: absolute;
     bottom: 0;

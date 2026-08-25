@@ -23,15 +23,15 @@ const Navbar = () => {
   return (
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
       {/* Emergency Top Bar */}
-      <div className="top-bar" style={{ backgroundColor: 'var(--color-navy)' }}>
-        <div className="container top-bar-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div className="top-bar-left" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-            <span className="top-bar-text" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span className="pulse-dot" style={{ width: '8px', height: '8px', backgroundColor: '#4ade80', borderRadius: '50%', display: 'inline-block' }}></span> 
-              Emergency: <a href="tel:+919035515866" style={{ color: '#ef4444', fontWeight: 'bold', textDecoration: 'none', marginLeft: '4px' }}>+91 9035515866</a>
+      <div className="top-bar">
+        <div className="container top-bar-container">
+          <div className="top-bar-left">
+            <span className="top-bar-text emergency-text">
+              <span className="pulse-dot"></span> 
+              Emergency: <a href="tel:+919035515866" className="emergency-link">+91 9035515866</a>
             </span>
             <span className="top-bar-text">
-              Call Desk: <a href="tel:+919035515867" style={{ color: 'white', textDecoration: 'none', marginLeft: '4px' }}>+91 9035515867</a>
+              Call Desk: <a href="tel:+919035515867" className="call-desk-link">+91 9035515867</a>
             </span>
           </div>
           <div className="top-bar-right">
