@@ -8,6 +8,7 @@ import { specialties } from '../data/specialties';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -18,7 +19,16 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const closeMenu = () => setMobileMenuOpen(false);
+  const closeMenu = () => {
+    setMobileMenuOpen(false);
+    setActiveDropdown(null);
+  };
+
+  const toggleDropdown = (name) => {
+    if (window.innerWidth <= 991) {
+      setActiveDropdown(activeDropdown === name ? null : name);
+    }
+  };
 
   return (
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
@@ -53,10 +63,10 @@ const Navbar = () => {
             
             {/* Mega Menu Dropdown */}
             <div className="nav-item-dropdown">
-              <span className={`nav-link ${location.pathname.startsWith('/specialities') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}}>
-                Our Specialities <ChevronDown size={14} />
+              <span className={`nav-link ${location.pathname.startsWith('/specialities') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}} onClick={() => toggleDropdown('specialities')}>
+                Our Specialities <ChevronDown size={14} style={{ transform: activeDropdown === 'specialities' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
               </span>
-              <div className="mega-menu">
+              <div className={`mega-menu ${activeDropdown === 'specialities' ? 'mobile-open' : ''}`}>
                 <div className="mega-menu-grid">
                   <div className="mega-menu-col">
                     {specialties.slice(0, 8).map(spec => (
@@ -84,10 +94,10 @@ const Navbar = () => {
             </div>
 
             <div className="nav-item-dropdown">
-              <span className={`nav-link ${(location.pathname === '/critical-care' || location.pathname === '/radiology' || location.pathname === '/pharmacy' || location.pathname === '/laboratory' || location.pathname === '/ambulance') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}}>
-                Emergency Services <ChevronDown size={14} />
+              <span className={`nav-link ${(location.pathname === '/critical-care' || location.pathname === '/radiology' || location.pathname === '/pharmacy' || location.pathname === '/laboratory' || location.pathname === '/ambulance') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}} onClick={() => toggleDropdown('emergency')}>
+                Emergency Services <ChevronDown size={14} style={{ transform: activeDropdown === 'emergency' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
               </span>
-              <div className="simple-dropdown">
+              <div className={`simple-dropdown ${activeDropdown === 'emergency' ? 'mobile-open' : ''}`}>
                 <Link to="/critical-care" className={`simple-dropdown-link ${location.pathname === '/critical-care' ? 'active' : ''}`} onClick={closeMenu}>Critical Care</Link>
                 <Link to="/radiology" className={`simple-dropdown-link ${location.pathname === '/radiology' ? 'active' : ''}`} onClick={closeMenu}>Radiology</Link>
                 <Link to="/pharmacy" className={`simple-dropdown-link ${location.pathname === '/pharmacy' ? 'active' : ''}`} onClick={closeMenu}>Pharmacy</Link>

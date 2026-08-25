@@ -316,6 +316,9 @@
     visibility: visible;
     pointer-events: auto;
     border-top: none;
+    display: none;
+  }
+  .mega-menu.mobile-open {
     display: block;
   }
   .mega-menu-grid {
@@ -378,6 +381,9 @@
     visibility: visible;
     pointer-events: auto;
     border-top: none;
+    display: none;
+  }
+  .simple-dropdown.mobile-open {
     display: flex;
   }
 }
