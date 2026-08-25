@@ -1,0 +1,7 @@
+.tech-facilities-section { padding: 80px 20px; background: var(--color-navy); color: white; }
+.tech-container { max-width: 1200px; margin: 0 auto; }
+.tech-container h2 { font-size: 2.2rem; margin-bottom: 40px; text-align: center; color: white; }
+.tech-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.tech-item { display: flex; gap: 15px; align-items: center; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+.tech-icon { color: var(--color-teal); flex-shrink: 0; }
+.tech-item span { font-size: 1.05rem; line-height: 1.5; color: rgba(255,255,255,0.9); }

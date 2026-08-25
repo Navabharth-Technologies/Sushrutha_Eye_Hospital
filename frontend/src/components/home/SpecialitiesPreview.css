@@ -1,0 +1,173 @@
+.specialities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.header-content {
+  max-width: 800px;
+}
+
+.header-content .section-title {
+  margin-bottom: 12px;
+}
+
+.header-content .section-desc {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.specialities-image-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 30px;
+}
+
+@media (min-width: 768px) {
+  .specialities-image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .specialities-image-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.speciality-image-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  height: 100%;
+}
+
+.speciality-image-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-teal);
+}
+
+.speciality-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+  overflow: hidden;
+}
+
+.speciality-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.speciality-image-card:hover .speciality-img {
+  transform: scale(1.08);
+}
+
+.speciality-card-content {
+  position: relative;
+  padding: 28px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.speciality-icon-badge {
+  position: absolute;
+  top: -24px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-navy);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smoother bounce */
+  z-index: 2;
+}
+
+.speciality-image-card:hover .speciality-icon-badge {
+  transform: translateY(-8px) scale(1.05); /* Gentle bounce up instead of spinning */
+  background-color: var(--color-teal);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.speciality-card-title {
+  font-size: 1.125rem;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.speciality-image-card:hover .speciality-card-title {
+  color: var(--color-teal);
+}
+
+.speciality-card-desc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* Reduced from 0.9375rem */
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.speciality-card-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-teal);
+  font-weight: 700;
+  font-size: 0.8125rem; /* Reduced from 0.875rem */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.link-arrow {
+  transition: transform 0.3s ease;
+}
+
+.speciality-image-card:hover .speciality-card-link {
+  color: var(--color-navy);
+}
+
+.speciality-image-card:hover .link-arrow {
+  transform: translateX(6px);
+}
+
+.hidden-mobile {
+  display: none;
+}
+
+.mobile-only-block {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hidden-mobile {
+    display: inline-flex;
+  }
+  .mobile-only-block {
+    display: none;
+  }
+}

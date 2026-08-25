@@ -1,0 +1,9 @@
+.why-choose-section { padding: 80px 20px; background: white; }
+.why-choose-container { max-width: 1200px; margin: 0 auto; }
+.why-header { text-align: center; margin-bottom: 50px; }
+.why-header h2 { color: var(--color-navy); font-size: 2.2rem; margin-bottom: 10px; }
+.why-header p { color: var(--color-teal); font-weight: 600; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.why-item { display: flex; gap: 15px; align-items: flex-start; background: var(--color-bg-light); padding: 25px; border-radius: 8px; }
+.why-icon { color: var(--color-teal); flex-shrink: 0; }
+.why-item p { color: var(--color-text-main); font-size: 1rem; line-height: 1.6; margin: 0; }

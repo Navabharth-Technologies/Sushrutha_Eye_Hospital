@@ -1,0 +1,333 @@
+.header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.header-scrolled {
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* If user wants it hidden on scroll down and shown on scroll up, JS is needed for transform. For now it's just sticky. */
+.header-hidden {
+  transform: translateY(-100%);
+}
+
+.top-bar {
+  color: white;
+  padding: 8px 0;
+  font-size: 0.8125rem;
+}
+
+.top-bar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.navbar {
+  padding: 8px 0;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  height: 50px;
+}
+
+.logo-img {
+  max-height: 100%;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  margin-left: auto;
+}
+
+@media (min-width: 1200px) {
+  .nav-links {
+    gap: 24px;
+  }
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-navy);
+  font-weight: 500;
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-teal);
+}
+
+.btn-outline-navy {
+  display: inline-block;
+  padding: 8px 24px;
+  border: 2px solid var(--color-navy);
+  color: var(--color-navy);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.btn-outline-navy:hover {
+  background: var(--color-navy);
+  color: white;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-teal);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-navy);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mobile-only-actions {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 30px 30px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transition: right 0.4s ease;
+    gap: 30px;
+  }
+  
+  .nav-links-open {
+    right: 0;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+    z-index: 1001;
+  }
+  
+  .nav-link::after {
+    display: none;
+  }
+  
+  .mobile-only-actions {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+  }
+  
+  .desktop-only {
+    display: none;
+  }
+  
+  .w-100 {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .nav-emergency-btn {
+    display: none;
+  }
+}
+
+/* Mega Menu Styles */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: white;
+  width: max-content;
+  max-width: 90vw;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  border-top: 3px solid var(--color-teal);
+  pointer-events: none;
+}
+
+/* Ensure a seamless hover bridge */
+.nav-item-dropdown::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.nav-item-dropdown:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(15px);
+  pointer-events: auto;
+}
+
+.mega-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.mega-menu-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mega-menu-link {
+  color: var(--color-text-main);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+  transition: color 0.2s ease;
+  padding: 2px 0;
+}
+
+.mega-menu-link:hover {
+  color: var(--color-teal);
+}
+
+@media (max-width: 991px) {
+  .mega-menu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    min-width: 100%;
+    padding: 10px 0 10px 20px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-top: none;
+    display: none; /* Can implement click-to-expand later for mobile */
+  }
+  .mega-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* Simple Dropdown Styles */
+.simple-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: translateY(10px);
+  background: white;
+  min-width: 180px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 15px 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  border-top: 3px solid var(--color-teal);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-item-dropdown:hover .simple-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(15px);
+  pointer-events: auto;
+}
+
+.simple-dropdown-link {
+  color: var(--color-text-main);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+  transition: color 0.2s ease;
+  padding: 2px 0;
+}
+
+.simple-dropdown-link:hover,
+.simple-dropdown-link.active {
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .simple-dropdown {
+    position: static;
+    transform: none !important;
+    box-shadow: none;
+    padding: 10px 0 10px 20px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-top: none;
+    display: none;
+  }
+}

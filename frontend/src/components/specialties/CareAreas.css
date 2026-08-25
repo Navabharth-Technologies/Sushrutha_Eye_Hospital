@@ -1,0 +1,9 @@
+.care-areas-section { padding: 80px 20px; background: var(--color-bg-light); }
+.care-areas-container { max-width: 1200px; margin: 0 auto; }
+.care-areas-container h2 { text-align: center; color: var(--color-navy); font-size: 2.2rem; margin-bottom: 50px; }
+.care-areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.care-area-card { background: white; padding: 25px 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; border-bottom: 3px solid transparent; }
+.care-area-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-color: var(--color-teal); }
+.card-icon-wrap { width: 60px; height: 60px; border-radius: 50%; background: var(--color-teal-light); color: var(--color-teal); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; transition: all 0.3s; }
+.care-area-card:hover .card-icon-wrap { background: var(--color-teal); color: white; }
+.care-area-card p { color: var(--color-text-main); font-weight: 500; line-height: 1.5; margin: 0; }

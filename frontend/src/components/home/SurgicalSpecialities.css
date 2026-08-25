@@ -1,0 +1,121 @@
+.surgical-specialities-section {
+  background-color: white;
+  padding: 80px 0;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 -20px; /* Offset to allow arrows some space on smaller screens if needed */
+}
+
+.carousel-container {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 20px;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  flex-grow: 1;
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.surgical-card {
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: 280px; /* Minimum width for mobile */
+  scroll-snap-align: start;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  padding: 12px; /* White gap around image */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.surgical-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.surgical-card-img-placeholder {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, var(--color-bg-light) 0%, #e2e8f0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.surgical-card-content {
+  padding: 24px 8px 8px 8px;
+  text-align: center;
+}
+
+.surgical-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.surgical-card-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Carousel Controls */
+.carousel-control {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  z-index: 10;
+  flex-shrink: 0;
+  margin: 0 10px;
+}
+
+.carousel-control:hover {
+  background: var(--color-teal);
+  color: white;
+  border-color: var(--color-teal);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 991px) {
+  .surgical-card {
+    flex: 0 0 calc(50% - 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .surgical-card {
+    flex: 0 0 100%;
+  }
+  .carousel-control {
+    display: none; /* Hide arrows on mobile, users can swipe naturally */
+  }
+}

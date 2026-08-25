@@ -1,0 +1,107 @@
+.quick-actions-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -60px;
+  padding-bottom: 60px;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 16px;
+}
+
+.action-card-premium {
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--color-light-aqua);
+}
+
+.action-card-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-left-color: var(--color-navy);
+}
+
+.action-card-premium.action-primary {
+  border-left-color: var(--color-red);
+}
+
+.action-card-premium.action-primary:hover {
+  border-left-color: var(--color-navy);
+}
+
+.action-icon {
+  background: var(--color-bg-light);
+  color: var(--color-teal);
+  padding: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  transition: all 0.3s ease;
+}
+
+.action-card-premium.action-primary .action-icon {
+  color: var(--color-red);
+}
+
+.action-card-premium:hover .action-icon {
+  background: var(--color-teal);
+  color: var(--color-white);
+}
+
+.action-card-premium.action-primary:hover .action-icon {
+  background: var(--color-red);
+}
+
+.action-content {
+  flex: 1;
+}
+
+.action-content h3 {
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+  color: var(--color-navy);
+  transition: color 0.3s;
+}
+
+.action-content p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.action-arrow {
+  color: var(--color-teal);
+  font-size: 1.5rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.action-card-premium:hover .action-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Responsive */
+@media (min-width: 576px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

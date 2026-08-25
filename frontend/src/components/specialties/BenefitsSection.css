@@ -1,0 +1,7 @@
+.benefits-section { padding: 80px 20px; background: var(--color-bg-light); }
+.benefits-container { max-width: 1200px; margin: 0 auto; }
+.benefits-container h2 { font-size: 2.2rem; margin-bottom: 40px; text-align: center; color: var(--color-navy); }
+.benefits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+.benefit-item { display: flex; flex-direction: column; align-items: center; text-align: center; background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.benefit-icon { color: #E74C3C; margin-bottom: 15px; }
+.benefit-item p { color: var(--color-text-main); font-size: 1.05rem; line-height: 1.5; margin: 0; }

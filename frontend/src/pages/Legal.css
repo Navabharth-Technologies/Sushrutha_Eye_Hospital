@@ -1,0 +1,73 @@
+.legal-page {
+  padding-bottom: 80px;
+  background-color: #f8fafc;
+}
+
+.legal-hero {
+  background-color: var(--color-navy);
+  padding: 80px 0;
+  text-align: center;
+  color: white;
+}
+
+.legal-title {
+  color: var(--color-teal);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.legal-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+}
+
+.legal-content-container {
+  max-width: 900px;
+  margin: -40px auto 0;
+  background: white;
+  padding: 50px 60px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.05);
+  position: relative;
+  z-index: 2;
+}
+
+.legal-content-container h2 {
+  color: var(--color-navy);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.legal-content-container h2:first-child {
+  margin-top: 0;
+}
+
+.legal-content-container p {
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.legal-content-container ul {
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+
+.legal-content-container li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .legal-content-container {
+    padding: 30px;
+    margin: -20px 20px 0;
+  }
+}

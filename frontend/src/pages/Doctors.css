@@ -1,0 +1,56 @@
+.doctors-page {
+  background-color: #fafafa;
+  min-height: 100vh;
+}
+
+.doctors-directory {
+  background-color: #fafafa;
+  padding-top: 60px;
+}
+
+.directory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 15px;
+}
+
+.directory-header .section-title {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+.results-count {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.no-results-container {
+  background: white;
+  border-radius: 16px;
+  padding: 60px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .directory-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}

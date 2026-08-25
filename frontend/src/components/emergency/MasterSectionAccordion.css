@@ -1,0 +1,121 @@
+.master-accordion-wrapper {
+  padding: 4rem 2rem;
+  background-color: #ffffff; /* Clean white background */
+}
+
+.master-accordion-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e0e0e0;
+}
+
+.master-accordion-item {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  transition: background 0.3s ease;
+}
+
+.master-accordion-item.active {
+  background: #fafbfc;
+  border-left: 4px solid var(--color-teal);
+}
+
+.master-accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.master-accordion-header:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.master-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.master-header-icon {
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.master-header-icon.active-icon {
+  color: var(--color-teal);
+}
+
+.master-header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin: 0;
+  letter-spacing: -0.5px;
+  transition: color 0.3s ease;
+}
+
+.master-accordion-item.active .master-header-title {
+  color: var(--color-teal);
+}
+
+.master-header-chevron {
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.master-accordion-item.active .master-header-chevron {
+  transform: rotate(180deg);
+  color: var(--color-teal);
+}
+
+.master-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.master-accordion-item.active .master-accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.master-accordion-content {
+  overflow: hidden;
+  padding: 0 1.5rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.master-accordion-item.active .master-accordion-content {
+  padding: 1rem 1.5rem 3rem 1.5rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.master-accordion-content .em-list-grid {
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .master-header-title {
+    font-size: 1.2rem;
+  }
+}

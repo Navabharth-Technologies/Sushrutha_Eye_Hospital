@@ -1,0 +1,214 @@
+.doctor-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 184, 192, 0.08);
+  border-color: rgba(0, 184, 192, 0.2);
+}
+
+.doctor-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px; /* Slightly shorter */
+  overflow: hidden;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.doctor-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.4s ease;
+}
+
+.doctor-card:hover .doctor-image {
+  transform: scale(1.03);
+}
+
+.doctor-specialty-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--color-navy);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-content {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-name {
+  color: var(--color-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.doctor-designation {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--color-text-main);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.doctor-designation svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.doctor-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.meta-item svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.doctor-expertise {
+  margin-bottom: 20px;
+  flex-grow: 1; /* Pushes actions to the bottom */
+}
+
+.doctor-expertise strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.expertise-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.expertise-list li {
+  font-size: 0.75rem;
+  color: var(--color-text-main);
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.expertise-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+}
+
+.expertise-list li.text-teal {
+  font-weight: 600;
+  padding-left: 0;
+  margin-top: 6px;
+}
+.expertise-list li.text-teal::before {
+  display: none;
+}
+
+.doctor-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.btn-view-profile {
+  flex: 1;
+  text-align: center;
+  color: var(--color-navy);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.btn-view-profile:hover {
+  background-color: #f8f9fa;
+  color: var(--color-teal);
+  border-color: rgba(0, 184, 192, 0.3);
+}
+
+.btn-book {
+  flex: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  background-color: var(--color-teal);
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-book:hover {
+  background-color: var(--color-navy);
+}
+
+@media (max-width: 400px) {
+  .doctor-actions {
+    flex-direction: column;
+  }
+  .btn-view-profile, .btn-book {
+    width: 100%;
+  }
+}

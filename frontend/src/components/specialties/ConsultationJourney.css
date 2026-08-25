@@ -1,0 +1,16 @@
+.consultation-journey-section { padding: 80px 20px; background: white; }
+.journey-container { max-width: 1000px; margin: 0 auto; }
+.journey-container h2 { font-size: 2.2rem; margin-bottom: 60px; text-align: center; color: var(--color-navy); }
+.journey-timeline { display: flex; flex-direction: column; gap: 40px; position: relative; }
+.journey-timeline::before { content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: var(--color-teal-light); }
+.journey-step { display: flex; gap: 30px; position: relative; }
+.step-number { width: 62px; height: 62px; border-radius: 50%; background: var(--color-teal); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; flex-shrink: 0; position: relative; z-index: 2; box-shadow: 0 0 0 8px white; }
+.step-content { background: var(--color-bg-light); padding: 30px; border-radius: 12px; flex: 1; }
+.step-content h3 { color: var(--color-navy); margin-bottom: 15px; font-size: 1.4rem; }
+.step-content ul { margin: 0; padding-left: 20px; color: var(--color-text-main); line-height: 1.6; }
+.step-content li { margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .journey-timeline::before { left: 20px; }
+  .step-number { width: 42px; height: 42px; font-size: 1.1rem; box-shadow: 0 0 0 4px white; }
+  .journey-step { gap: 20px; }
+}

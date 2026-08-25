@@ -1,0 +1,78 @@
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 992px) {
+  .about-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+}
+
+.intro-text-body {
+  color: #475569;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+
+.about-intro-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.highlight-card {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  transition: transform 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+}
+
+.highlight-card h5 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.highlight-icon {
+  color: var(--color-teal);
+  width: 28px;
+  height: 28px;
+}
+
+.highlight-card-teal {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+.highlight-card-navy {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.highlight-icon-white {
+  color: white;
+}
+
+.highlight-card-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  padding: 20px 24px;
+}

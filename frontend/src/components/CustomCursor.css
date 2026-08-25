@@ -1,0 +1,28 @@
+/* Hide default cursor globally */
+* {
+  cursor: none !important;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #0d2b4d;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #00a99d;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+}

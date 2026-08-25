@@ -1,0 +1,7 @@
+.specialty-nav-wrapper { background: white; border-bottom: 1px solid var(--color-border); position: sticky; top: 80px; z-index: 90; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.specialty-nav-container { max-width: 1200px; margin: 0 auto; overflow: hidden; }
+.specialty-nav-scroll { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding: 15px 20px; }
+.specialty-nav-scroll::-webkit-scrollbar { display: none; }
+.specialty-nav-link { white-space: nowrap; padding: 10px 20px; color: var(--color-text-main); text-decoration: none; font-weight: 500; border-radius: 30px; transition: all 0.3s; background: var(--color-bg-light); border: 1px solid transparent; }
+.specialty-nav-link:hover { color: var(--color-teal); background: white; border-color: var(--color-teal-light); }
+.specialty-nav-link.active { background: var(--color-teal-light); color: var(--color-teal); border-color: var(--color-teal); font-weight: 600; }

@@ -1,0 +1,187 @@
+.testimonials-section {
+  background-color: #FAFAFA; 
+  padding: 100px 0;
+}
+
+.testimonials-header {
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.header-text-content {
+  text-align: left;
+  max-width: 700px;
+}
+
+.header-text-content .section-title {
+  margin-bottom: 12px;
+  font-size: 2rem; 
+  color: var(--color-navy);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-text-content .section-desc {
+  color: var(--color-text-muted);
+  font-size: 1rem; 
+  line-height: 1.6;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.control-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: white;
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background: var(--color-navy);
+  color: white;
+  border-color: var(--color-navy);
+}
+
+.reviews-slider-track {
+  display: flex;
+  overflow-x: auto;
+  gap: 24px;
+  padding: 20px 10px 40px 10px;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.reviews-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Premium sleek card design */
+.review-slider-card {
+  flex: 0 0 350px; 
+  scroll-snap-align: start;
+  background: white;
+  border-radius: 16px; 
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  border: 1px solid #E2E8F0; /* Soft, elegant border */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  align-self: flex-start;
+}
+
+.review-slider-card:hover {
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.05);
+  transform: translateY(-4px);
+  border-color: #CBD5E1;
+}
+
+.review-rating-top {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.review-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-bottom: 24px;
+}
+
+.review-text {
+  font-size: 0.9375rem;
+  color: #334155;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+
+.read-more-btn {
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748B; /* Dark grey instead of teal */
+  padding: 0;
+  margin-top: 12px;
+  cursor: pointer;
+  align-self: flex-start;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.read-more-btn:hover {
+  color: var(--color-navy);
+  text-decoration-color: var(--color-navy);
+}
+
+.review-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+.reviewer-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%; 
+  background-color: #F1F5F9; /* Muted modern grey */
+  color: var(--color-navy); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.reviewer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reviewer-meta h4 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.review-time {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .testimonials-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .review-slider-card {
+    flex: 0 0 290px;
+  }
+}
