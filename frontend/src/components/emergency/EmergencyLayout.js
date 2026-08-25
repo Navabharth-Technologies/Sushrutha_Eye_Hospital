@@ -43,7 +43,7 @@ const EmergencyLayout = ({ data, heroImage, pageId }) => {
           </div>
           <div className="emergency-hero-image-col">
             <div className="emergency-hero-image-wrapper">
-              <img src={heroImage} alt={data.title} className="emergency-hero-img" />
+              <img src={process.env.PUBLIC_URL + heroImage} alt={data.title} className="emergency-hero-img" />
               <div className="emergency-hero-badge">
                 <i className="fas fa-ambulance"></i>
                 <span>24/7 Response</span>

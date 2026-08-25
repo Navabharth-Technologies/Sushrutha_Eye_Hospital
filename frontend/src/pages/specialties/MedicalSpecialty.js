@@ -75,7 +75,7 @@ const MedicalSpecialty = ({ slug: routeSlug }) => {
           </div>
           <div className="emergency-hero-image-col">
             <div className="emergency-hero-image-wrapper">
-              <img src={getHeroImage(slug)} alt={data.title} className="emergency-hero-img" />
+              <img src={process.env.PUBLIC_URL + getHeroImage(slug)} alt={data.title} className="emergency-hero-img" />
               <div className="emergency-hero-badge">
                 <i className="fas fa-stethoscope"></i>
                 <span>Expert Care</span>
