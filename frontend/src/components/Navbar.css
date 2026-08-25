@@ -266,7 +266,7 @@
     visibility: visible;
     pointer-events: auto;
     border-top: none;
-    display: none; /* Can implement click-to-expand later for mobile */
+    display: block;
   }
   .mega-menu-grid {
     grid-template-columns: 1fr;
@@ -328,6 +328,6 @@
     visibility: visible;
     pointer-events: auto;
     border-top: none;
-    display: none;
+    display: flex;
   }
 }

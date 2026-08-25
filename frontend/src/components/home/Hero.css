@@ -136,12 +136,10 @@
 
 /* 4 Info Cards positioned at the bottom edge */
 .hero-stats-container {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translate(-50%, 50%);
+  position: relative;
   width: 100%;
   z-index: 10;
+  margin-top: 40px;
 }
 
 .hero-stats-wrapper {
@@ -187,6 +185,14 @@
 
 /* Responsive */
 @media (min-width: 768px) {
+  .hero-stats-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    margin-top: 0;
+  }
+  
   .hero-stats-wrapper {
     flex-direction: row;
     justify-content: space-between;

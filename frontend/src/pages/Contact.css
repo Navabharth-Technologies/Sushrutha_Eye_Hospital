@@ -588,7 +588,7 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .interactive-grid {
+  .interactive-grid-premium {
     grid-template-columns: 1fr;
   }
   .contact-hero-subtitle {
