@@ -13,7 +13,7 @@ const EmergencySection = () => {
           <h2 className="section-title text-white">Emergency Care That Saves Lives</h2>
           
           <p className="emergency-description">
-            When seconds matter, trust Northwest Hospital – a trusted Trauma & Accident Emergency Hospital in Bangalore. Our 24×7 emergency team delivers rapid response, advanced critical care, and compassionate treatment. Call now or book an appointment for expert, life-saving care.
+            When seconds matter, trust Northwest Hospital – a trusted Trauma & Accident Emergency Hospital in Bangalore. Our 24×7 emergency team delivers rapid response, advanced critical care, and compassionate treatment. Call now or book appointment for expert, life-saving care.
           </p>
 
           <div className="emergency-features">

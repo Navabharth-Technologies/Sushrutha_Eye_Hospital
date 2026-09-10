@@ -53,7 +53,10 @@ const Navbar = () => {
       {/* Main Navbar */}
       <nav className="navbar" style={{ background: 'white', borderBottom: '1px solid rgba(0,0,0,0.05)', position: 'relative', width: '100%', zIndex: 1000 }}>
         <div className="container navbar-container">
-          <Link to="/" className="navbar-logo" onClick={closeMenu}>
+          <Link to="/" className="navbar-logo" onClick={() => {
+            closeMenu();
+            window.scrollTo(0, 0);
+          }}>
             <img src={logo} alt="Northwest Hospital" className="logo-img" />
           </Link>
 

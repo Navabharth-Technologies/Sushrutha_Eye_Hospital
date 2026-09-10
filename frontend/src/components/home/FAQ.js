@@ -36,7 +36,7 @@ const faqs = [
     a: "Yes, Northwest Hospital is committed to delivering high-quality healthcare that is affordable and accessible. We focus on transparent treatment plans, ethical medical practices, and cost-effective care without compromising safety or clinical outcomes, making advanced healthcare accessible to patients from all backgrounds."
   },
   {
-    q: "Can I book an appointment or contact the hospital easily?",
+    q: "Can I book appointment or contact the hospital easily?",
     a: "Yes, patients can easily contact Northwest Hospital by phone or walk in directly. Our front-desk and patient support teams assist with appointments, emergency admissions, and treatment guidance, ensuring a smooth and stress-free experience for patients and their families."
   },
   {

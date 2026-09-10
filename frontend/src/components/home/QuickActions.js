@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Stethoscope, CalendarPlus, Search, ShieldPlus, Ambulance, HeartPulse } from 'lucide-react';
+import AppointmentModal from '../AppointmentModal';
 import './QuickActions.css';
 
 const actions = [
@@ -49,28 +50,56 @@ const actions = [
 ];
 
 const QuickActions = () => {
+  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
+
   return (
     <section className="quick-actions-section">
       <div className="container">
         <div className="quick-actions-grid">
-          {actions.map((action, index) => (
-            <Link 
-              key={index} 
-              to={action.link} 
-              className={`action-card-premium ${action.primary ? 'action-primary' : ''}`}
-            >
-              <div className="action-icon">
-                {action.icon}
-              </div>
-              <div className="action-content">
-                <h3>{action.title}</h3>
-                <p>{action.desc}</p>
-              </div>
-              <div className="action-arrow">→</div>
-            </Link>
-          ))}
+          {actions.map((action, index) => {
+            if (action.link === '/appointment') {
+              return (
+                <div 
+                  key={index} 
+                  onClick={() => setIsAppointmentModalOpen(true)}
+                  style={{ cursor: 'pointer' }}
+                  className={`action-card-premium ${action.primary ? 'action-primary' : ''}`}
+                >
+                  <div className="action-icon">
+                    {action.icon}
+                  </div>
+                  <div className="action-content">
+                    <h3>{action.title}</h3>
+                    <p>{action.desc}</p>
+                  </div>
+                  <div className="action-arrow">→</div>
+                </div>
+              );
+            }
+            
+            return (
+              <Link 
+                key={index} 
+                to={action.link} 
+                className={`action-card-premium ${action.primary ? 'action-primary' : ''}`}
+              >
+                <div className="action-icon">
+                  {action.icon}
+                </div>
+                <div className="action-content">
+                  <h3>{action.title}</h3>
+                  <p>{action.desc}</p>
+                </div>
+                <div className="action-arrow">→</div>
+              </Link>
+            );
+          })}
         </div>
       </div>
+      <AppointmentModal 
+        isOpen={isAppointmentModalOpen} 
+        onClose={() => setIsAppointmentModalOpen(false)} 
+      />
     </section>
   );
 };

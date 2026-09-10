@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Phone, Mail, MapPin, ArrowRight, Clock, ShieldAlert, CheckCircle, Navigation, Stethoscope } from 'lucide-react';
 import { specialties } from '../data/specialties';
+import AppointmentModal from '../components/AppointmentModal';
 import './Contact.css';
 
 const Contact = () => {
@@ -16,6 +17,7 @@ const Contact = () => {
   });
   
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -32,7 +34,7 @@ const Contact = () => {
     e.preventDefault();
     
     if (formData.enquiryType === 'Doctor appointments') {
-      navigate('/book-an-appointment');
+      setIsAppointmentModalOpen(true);
     } else {
       setIsSubmitted(true);
       setTimeout(() => setIsSubmitted(false), 5000);
@@ -66,7 +68,7 @@ const Contact = () => {
               Emergency or Consultation? We're Here
             </h2>
             <p className="contact-desc" style={{ animation: 'fadeInUp 0.6s ease 0.4s forwards', opacity: 0 }}>
-              Need medical help, an urgent consultation, or emergency support? Northwest Hospital in Rajajinagar, Bengaluru, is here to assist you with timely care and expert guidance. Our team is available 24×7 to help you reach the right department, book an appointment, or access emergency services quickly.
+              Need medical help, an urgent consultation, or emergency support? Northwest Hospital in Rajajinagar, Bengaluru, is here to assist you with timely care and expert guidance. Our team is available 24×7 to help you reach the right department, book appointment, or access emergency services quickly.
             </p>
             <p className="contact-desc" style={{ animation: 'fadeInUp 0.6s ease 0.6s forwards', opacity: 0 }}>
               Whether you are visiting for a routine check-up, specialist consultation, surgery-related care, or trauma and accident emergencies, we ensure a smooth and supportive experience from the moment you contact us.
@@ -365,6 +367,10 @@ const Contact = () => {
         </div>
       </section>
 
+      <AppointmentModal 
+        isOpen={isAppointmentModalOpen} 
+        onClose={() => setIsAppointmentModalOpen(false)} 
+      />
     </div>
   );
 };

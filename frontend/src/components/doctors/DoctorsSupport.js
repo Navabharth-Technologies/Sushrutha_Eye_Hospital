@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Phone } from 'lucide-react';
+import AppointmentModal from '../AppointmentModal';
 import './DoctorsSupport.css';
 
 const DoctorsSupport = () => {
+  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
+
   return (
     <section className="doctors-support section-padding">
       <div className="container">
@@ -28,9 +31,9 @@ const DoctorsSupport = () => {
               At Northwest Hospital, our dedicated team of specialists works collaboratively to provide you with the highest standard of medical care. Whether you need a routine consultation, advanced surgical intervention, or emergency care, we are here for you.
             </p>
             <div className="support-actions mt-4">
-              <Link to="/contact" className="btn btn-primary support-btn">
-                <Calendar size={18} /> Book an Appointment
-              </Link>
+              <button onClick={() => setIsAppointmentModalOpen(true)} className="btn btn-primary support-btn" style={{ border: 'none', cursor: 'pointer' }}>
+                <Calendar size={18} /> Book Appointment
+              </button>
               <a href="tel:+919035515866" className="btn btn-outline-navy support-btn">
                 <Phone size={18} /> Call for Emergency
               </a>
@@ -38,6 +41,10 @@ const DoctorsSupport = () => {
           </div>
         </div>
       </div>
+      <AppointmentModal 
+        isOpen={isAppointmentModalOpen} 
+        onClose={() => setIsAppointmentModalOpen(false)} 
+      />
     </section>
   );
 };

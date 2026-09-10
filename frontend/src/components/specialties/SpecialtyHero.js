@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import AppointmentModal from '../AppointmentModal';
 import './SpecialtyHero.css';
 
 const SpecialtyHero = ({ data, imageMap }) => {
+  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
+
   return (
     <div className="specialty-hero">
       <div className="specialty-hero-container">
@@ -18,7 +21,7 @@ const SpecialtyHero = ({ data, imageMap }) => {
             <h1>{data.heroTitle || data.title}</h1>
             <p>{data.introduction}</p>
             <div className="specialty-hero-ctas">
-              <Link to="/book-an-appointment" className="btn-primary">Book Appointment</Link>
+              <button onClick={() => setIsAppointmentModalOpen(true)} className="btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit' }}>Book Appointment</button>
               <Link to="/contact" className="btn-secondary">Contact Us</Link>
             </div>
           </div>
@@ -27,6 +30,10 @@ const SpecialtyHero = ({ data, imageMap }) => {
           </div>
         </div>
       </div>
+      <AppointmentModal 
+        isOpen={isAppointmentModalOpen} 
+        onClose={() => setIsAppointmentModalOpen(false)} 
+      />
     </div>
   );
 };

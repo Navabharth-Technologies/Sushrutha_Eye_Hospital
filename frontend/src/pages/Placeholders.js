@@ -18,7 +18,7 @@ export const Services = () => (
 
 export const Appointment = () => (
   <div className="container section-padding">
-    <h2>Book an Appointment</h2>
+    <h2>Book Appointment</h2>
     <p>Schedule your visit with our expert doctors.</p>
   </div>
 );

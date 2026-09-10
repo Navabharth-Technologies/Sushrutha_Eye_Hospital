@@ -94,7 +94,7 @@ const Doctors = () => {
       </section>
       
       <DoctorsSupport />
-      <FinalCTA />
+      <FinalCTA onBookAppointment={() => setIsAppointmentModalOpen(true)} />
       
       <AppointmentModal 
         isOpen={isAppointmentModalOpen} 

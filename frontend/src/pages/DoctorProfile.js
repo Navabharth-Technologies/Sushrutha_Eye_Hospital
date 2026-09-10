@@ -88,7 +88,7 @@ const DoctorProfile = () => {
               
               <div className="glass-actions">
                 <button onClick={() => setIsAppointmentModalOpen(true)} className="btn-glass-book">
-                  <Calendar size={20} /> Book an Appointment
+                  <Calendar size={20} /> Book Appointment
                 </button>
               </div>
             </div>

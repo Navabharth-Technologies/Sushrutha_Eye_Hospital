@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -25,6 +25,12 @@ import CustomCursor from './components/CustomCursor';
 import './index.css';
 
 function App() {
+  useEffect(() => {
+    // Force home page on refresh/initial load
+    window.location.hash = '/';
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Router>
       <div className="App" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>

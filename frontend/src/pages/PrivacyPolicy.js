@@ -26,7 +26,7 @@ const PrivacyPolicy = () => {
 
           <h2>2. Information We Collect</h2>
           <p>
-            We may collect information from you when you register on our site, book an appointment, subscribe to a newsletter, fill out a form, or enter information on our site.
+            We may collect information from you when you register on our site, book appointment, subscribe to a newsletter, fill out a form, or enter information on our site.
           </p>
           <ul>
             <li><strong>Personal Details:</strong> Name, email address, mailing address, phone number, and other contact details.</li>
