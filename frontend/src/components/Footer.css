@@ -1,7 +1,7 @@
 .footer-section {
   background-color: #1D2A5C; /* Primary deep navy blue matching SEHLogo.png */
   color: rgba(255, 255, 255, 0.85);
-  padding-top: 60px;
+  padding-top: 38px;
   position: relative;
   font-family: var(--font-family-main);
 }
@@ -9,34 +9,33 @@
 .footer-container {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
-  padding-bottom: 40px;
+  gap: 28px;
+  padding-bottom: 28px;
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .footer-logo-link {
   display: inline-block;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 
 .footer-logo-img {
-  max-width: 200px;
+  max-width: 165px;
   height: auto;
-  /* Since the uploaded logo is colored, and footer is dark, we can apply brightness and contrast to make it mostly white/light if needed, but we'll try to just display it or make it greyscale/brightness */
   filter: brightness(0) invert(1);
 }
 
 .footer-contact-info {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  gap: 9px;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .footer-contact-info p {
@@ -88,9 +87,9 @@
 
 .footer-heading {
   color: white;
-  font-size: 1.125rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .text-center {
@@ -105,13 +104,7 @@
 .footer-specialities-cols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.footer-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  gap: 10px;
 }
 
 .footer-list {
@@ -120,13 +113,13 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .footer-list li a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.825rem;
   transition: color 0.3s ease;
 }
 
@@ -134,14 +127,10 @@
   color: var(--color-teal);
 }
 
-.mt-4 {
-  margin-top: 24px;
-}
-
 .footer-bottom-bar {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px 0;
-  font-size: 0.8125rem;
+  padding: 13px 0;
+  font-size: 0.78rem;
 }
 
 .footer-bottom-container {
@@ -216,9 +205,14 @@
 
 /* Responsive */
 @media (min-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+  }
+
   .footer-specialities-cols {
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    gap: 20px;
   }
   
   .footer-bottom-container {
@@ -228,8 +222,8 @@
 
 @media (min-width: 992px) {
   .footer-container {
-    grid-template-columns: 2fr 3fr 1.6fr;
-    gap: 48px;
+    grid-template-columns: 1.8fr 2.4fr 1.25fr 1.15fr;
+    gap: 32px;
   }
   
   .footer-heading.text-center {

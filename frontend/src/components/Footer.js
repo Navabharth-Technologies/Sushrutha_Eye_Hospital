@@ -61,27 +61,25 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-sidebar">
-          <div className="footer-emergency-links">
-            <h4 className="footer-heading">Supportive Services</h4>
-            <ul className="footer-list">
-              {supportiveServices.map(srv => (
-                <li key={srv.slug}><Link to={srv.path}>{srv.name}</Link></li>
-              ))}
-              <li><Link to="/equipments">Our Equipments</Link></li>
-            </ul>
-          </div>
+        <div className="footer-emergency-links">
+          <h4 className="footer-heading">Supportive Services</h4>
+          <ul className="footer-list">
+            {supportiveServices.map(srv => (
+              <li key={srv.slug}><Link to={srv.path}>{srv.name}</Link></li>
+            ))}
+            <li><Link to="/equipments">Our Equipments</Link></li>
+          </ul>
+        </div>
 
-          <div className="footer-quick-links mt-4">
-            <h4 className="footer-heading">Quick Links</h4>
-            <ul className="footer-list">
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/doctors">Our Doctors</Link></li>
-              <li><Link to="/insurance">Insurance & Cashless</Link></li>
-              <li><Link to="/blogs">Blog</Link></li>
-              <li><Link to="/contact">Contact Us</Link></li>
-            </ul>
-          </div>
+        <div className="footer-quick-links">
+          <h4 className="footer-heading">Quick Links</h4>
+          <ul className="footer-list">
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/doctors">Our Doctors</Link></li>
+            <li><Link to="/insurance">Insurance &amp; Cashless</Link></li>
+            <li><Link to="/blogs">Blog</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
+          </ul>
         </div>
 
       </div>
