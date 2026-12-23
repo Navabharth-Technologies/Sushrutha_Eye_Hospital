@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/Sushrutha_Eye_Hospital/static/css/main.6918625e.css",
+    "main.js": "/Sushrutha_Eye_Hospital/static/js/main.64338959.js",
+    "static/js/453.3852239a.chunk.js": "/Sushrutha_Eye_Hospital/static/js/453.3852239a.chunk.js",
+    "static/media/seh_banner_1.png": "/Sushrutha_Eye_Hospital/static/media/seh_banner_1.8f490d32cfcf4dd44f6b.png",
+    "static/media/seh_banner_2.png": "/Sushrutha_Eye_Hospital/static/media/seh_banner_2.5e1b54941c5649d00b47.png",
+    "static/media/eye_emergency.png": "/Sushrutha_Eye_Hospital/static/media/eye_emergency.2b9ebd259bffd7b0c1ea.png",
+    "static/media/who_we_are.png": "/Sushrutha_Eye_Hospital/static/media/who_we_are.78411a5debff2c269ef3.png",
+    "static/media/SEHLogo.png": "/Sushrutha_Eye_Hospital/static/media/SEHLogo.69493af52fd25893ecbd.png",
+    "index.html": "/Sushrutha_Eye_Hospital/index.html",
+    "main.6918625e.css.map": "/Sushrutha_Eye_Hospital/static/css/main.6918625e.css.map",
+    "main.64338959.js.map": "/Sushrutha_Eye_Hospital/static/js/main.64338959.js.map",
+    "453.3852239a.chunk.js.map": "/Sushrutha_Eye_Hospital/static/js/453.3852239a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6918625e.css",
+    "static/js/main.64338959.js"
+  ]
+}
