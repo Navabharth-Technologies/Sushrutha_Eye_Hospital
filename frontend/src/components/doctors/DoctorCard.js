@@ -40,10 +40,12 @@ const DoctorCard = ({ doctor }) => {
 
       <div className="doctor-content">
         <h3 className="doctor-name">{doctor.name}</h3>
-        <p className="doctor-designation">
-          <Stethoscope size={16} className="text-teal" />
-          <span>{doctor.designation}</span>
-        </p>
+        {doctor.designation && (
+          <p className="doctor-designation">
+            <Stethoscope size={16} className="text-teal" />
+            <span>{doctor.designation}</span>
+          </p>
+        )}
 
         <div className="doctor-meta">
           <div className="meta-item">

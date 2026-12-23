@@ -67,17 +67,19 @@ const Navbar = () => {
 
             {/* Clinical & Supportive Services Mega Menu */}
             <div className="nav-item-dropdown">
-              <span
-                className={`nav-link ${location.pathname.startsWith('/specialities') || location.pathname.startsWith('/supportive-services') || location.pathname === '/equipments' ? 'active' : ''}`}
-                style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+              <button
+                type="button"
+                className={`nav-link nav-dropdown-trigger ${location.pathname.startsWith('/specialities') || location.pathname.startsWith('/supportive-services') || location.pathname === '/equipments' ? 'active' : ''}`}
                 onClick={() => toggleDropdown('services')}
+                aria-expanded={activeDropdown === 'services'}
               >
-                Services <ChevronDown size={14} style={{ transform: activeDropdown === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
-              </span>
+                <span>Services</span>
+                <ChevronDown size={15} style={{ transform: activeDropdown === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }} />
+              </button>
               <div className={`mega-menu ${activeDropdown === 'services' ? 'mobile-open' : ''}`}>
                 <div className="mega-menu-grid">
                   <div className="mega-menu-col">
-                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'var(--color-teal)', marginBottom: '6px', display: 'block' }}>Clinical Services</span>
+                    <span className="mega-menu-label">Clinical Services</span>
                     {specialties.slice(0, 5).map(spec => (
                       <Link key={spec.id} to={`/specialities/${spec.slug}`} onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/specialities/' + spec.slug ? 'active' : ''}`}>
                         {spec.name}
@@ -85,7 +87,7 @@ const Navbar = () => {
                     ))}
                   </div>
                   <div className="mega-menu-col">
-                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'transparent', marginBottom: '6px', display: 'block' }}>Clinical</span>
+                    <span className="mega-menu-label mega-menu-label-spacer">Clinical</span>
                     {specialties.slice(5).map(spec => (
                       <Link key={spec.id} to={`/specialities/${spec.slug}`} onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/specialities/' + spec.slug ? 'active' : ''}`}>
                         {spec.name}
@@ -93,13 +95,13 @@ const Navbar = () => {
                     ))}
                   </div>
                   <div className="mega-menu-col">
-                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'var(--color-teal)', marginBottom: '6px', display: 'block' }}>Supportive Services</span>
+                    <span className="mega-menu-label">Supportive Services</span>
                     {supportiveServices.map(srv => (
                       <Link key={srv.slug} to={srv.path} onClick={closeMenu} className={`mega-menu-link ${location.pathname === srv.path ? 'active' : ''}`}>
                         {srv.name}
                       </Link>
                     ))}
-                    <Link to="/equipments" onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/equipments' ? 'active' : ''}`} style={{ fontWeight: 600, marginTop: '6px' }}>
+                    <Link to="/equipments" onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/equipments' ? 'active' : ''}`} style={{ fontWeight: 600, marginTop: '4px' }}>
                       Our Equipments
                     </Link>
                   </div>

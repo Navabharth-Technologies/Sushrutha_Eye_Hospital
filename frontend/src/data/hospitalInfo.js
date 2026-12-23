@@ -80,7 +80,7 @@ export const hospitalInfo = {
     },
     {
       name: 'Dr. Pranav Prabhu',
-      designation: 'Leadership & Contact',
+      designation: '',
       phone: '9611449373',
       phoneDisplay: '+91 96114 49373',
       email: 'pranavprabhu64@gmail.com',

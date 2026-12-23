@@ -175,16 +175,28 @@
 }
 
 @media (max-width: 991px) {
+  .top-bar {
+    padding: 5px 0;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
   .top-bar-container {
     justify-content: center;
-    flex-direction: column;
-    gap: 4px;
-    padding: 4px 0;
+    flex-direction: row;
+    gap: 0;
+    padding: 0 12px;
   }
   
   .top-bar-left {
-    flex-direction: column;
-    gap: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+  }
+
+  .top-bar-text {
+    white-space: nowrap;
   }
   
   .top-bar-right {
@@ -195,15 +207,21 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 300px;
+    width: min(310px, 86vw);
     height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     background: white;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 100px 30px 30px;
-    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-    transition: right 0.4s ease;
-    gap: 30px;
+    align-items: stretch;
+    padding: 86px 22px 44px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.14);
+    transition: right 0.35s ease;
+    gap: 14px;
+    z-index: 1100;
   }
   
   .nav-links-open {
@@ -212,7 +230,8 @@
   
   .mobile-menu-btn {
     display: block;
-    z-index: 1001;
+    position: relative;
+    z-index: 1101;
   }
   
   .nav-link::after {
@@ -242,6 +261,31 @@
 /* Mega Menu Styles */
 .nav-item-dropdown {
   position: relative;
+}
+
+.nav-dropdown-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mega-menu-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-teal);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.mega-menu-label-spacer {
+  color: transparent;
 }
 
 .mega-menu {
@@ -316,16 +360,39 @@
 }
 
 @media (max-width: 991px) {
+  .header {
+    z-index: 1100;
+  }
+  .nav-item-dropdown {
+    width: 100%;
+  }
+  .nav-item-dropdown::after {
+    display: none;
+  }
+  .nav-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+  .nav-item-dropdown:hover .mega-menu {
+    transform: none;
+  }
   .mega-menu {
     position: static;
-    transform: none;
+    transform: none !important;
     box-shadow: none;
-    min-width: 100%;
-    padding: 10px 0 10px 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 4px 10px 10px;
+    margin-top: 4px;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     border-top: none;
+    border-left: 2px solid #e2ecf5;
+    border-radius: 0;
+    background: #f8fbfe;
     display: none;
   }
   .mega-menu.mobile-open {
@@ -333,7 +400,23 @@
   }
   .mega-menu-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
+  }
+  .mega-menu-col {
+    gap: 4px;
+  }
+  .mega-menu-label-spacer {
+    display: none;
+  }
+  .mega-menu-label {
+    margin: 8px 0 2px 8px;
+  }
+  .mega-menu-col:first-child .mega-menu-label {
+    margin-top: 2px;
+  }
+  .mega-menu-link {
+    padding: 8px 10px;
+    font-size: 0.88rem;
   }
 }
 

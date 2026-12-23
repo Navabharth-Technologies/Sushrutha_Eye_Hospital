@@ -612,7 +612,16 @@
   .emergency-hero-badge {
     left: 50%;
     transform: translateX(-50%);
-    bottom: -15px;
+    bottom: -14px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    white-space: nowrap;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.82rem;
+    justify-content: center;
+  }
+  .emergency-hero-badge svg {
+    flex-shrink: 0;
   }
   .em-contact-info {
     flex-direction: column;

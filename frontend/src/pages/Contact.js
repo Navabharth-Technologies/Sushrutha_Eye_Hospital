@@ -312,7 +312,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 style={{ margin: 0, color: 'var(--color-navy)' }}>{person.name}</h4>
-                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--color-teal)', fontWeight: 600 }}>{person.designation}</p>
+                    {person.designation && (
+                      <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--color-teal)', fontWeight: 600 }}>{person.designation}</p>
+                    )}
                   </div>
                 </div>
                 <p style={{ margin: '0 0 8px', fontSize: '0.95rem' }}>

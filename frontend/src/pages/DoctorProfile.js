@@ -63,7 +63,7 @@ const DoctorProfile = () => {
             <div className="glass-content-wrapper">
               <div className="glass-badge">{doctor.specialty}</div>
               <h1 className="glass-name">{doctor.name}</h1>
-              <h3 className="glass-designation">{doctor.designation}</h3>
+              {doctor.designation && <h3 className="glass-designation">{doctor.designation}</h3>}
 
               <div className="glass-quick-stats">
                 <div className="glass-stat">
