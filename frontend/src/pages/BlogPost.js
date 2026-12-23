@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Calendar, User, Clock, Share2 } from 'lucide-react';
+import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
 import { blogPostsData } from '../data/blogPostsData';
+import { hospitalInfo } from '../data/hospitalInfo';
 import './BlogPost.css';
 
 const BlogPost = () => {
@@ -11,7 +12,7 @@ const BlogPost = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     if (post) {
-      document.title = `${post.title} - Northwest Hospital`;
+      document.title = `${post.title} - ${hospitalInfo.name}`;
     }
   }, [post]);
 
@@ -29,7 +30,6 @@ const BlogPost = () => {
 
   return (
     <div className="blog-post-page">
-      {/* Post Hero - Solid Dark Background */}
       <div className="post-hero">
         <div className="container">
           <div className="post-hero-nav">
@@ -51,32 +51,24 @@ const BlogPost = () => {
         </div>
       </div>
 
-      {/* Post Content */}
       <div className="post-content-section container">
         <div className="post-layout">
-          {/* Main Content */}
           <main className="post-main">
             <div className="post-featured-image">
-              <img src={process.env.PUBLIC_URL + post.image} alt={post.title} />
+              <img
+                src={process.env.PUBLIC_URL + post.image}
+                alt={post.title}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.style.background = 'linear-gradient(135deg, #1D2A5C, #169DD8)';
+                }}
+              />
             </div>
-            
+
             <article className="post-body" dangerouslySetInnerHTML={{ __html: post.content }} />
-            
-            <div className="post-share-bottom">
-              <h3>Share this article</h3>
-              <div className="share-buttons">
-                <button className="share-btn fb">F</button>
-                <button className="share-btn tw">T</button>
-                <button className="share-btn in">in</button>
-                <button className="share-btn link"><Share2 size={18} /></button>
-              </div>
-            </div>
           </main>
 
-          {/* Sidebar */}
           <aside className="post-sidebar">
-            
-            {/* Related Articles Widget */}
             <div className="sidebar-widget related-widget">
               <h3 className="widget-title">Related Articles</h3>
               {Object.entries(blogPostsData)
@@ -84,7 +76,7 @@ const BlogPost = () => {
                 .slice(0, 2)
                 .map(([key, relatedPost]) => (
                   <div className="related-item" key={key}>
-                    <div className="related-thumb" style={{ backgroundImage: `url(${process.env.PUBLIC_URL + relatedPost.image})` }}></div>
+                    <div className="related-thumb" style={{ backgroundImage: `url(${process.env.PUBLIC_URL + relatedPost.image})`, backgroundColor: '#1D2A5C' }}></div>
                     <div className="related-info">
                       <span className="related-cat">{relatedPost.category}</span>
                       <h4><Link to={`/blogs/${key}`}>{relatedPost.title}</Link></h4>
@@ -93,25 +85,11 @@ const BlogPost = () => {
                 ))}
             </div>
 
-            {/* Our Senior Specialists Widget */}
-            <div className="sidebar-widget specialists-widget">
-              <h3 className="widget-title">Our Senior Specialists</h3>
-              <div className="specialist-item">
-                <div className="author-avatar">Dr</div>
-                <div className="author-details">
-                  <h4>{post.author}</h4>
-                  <p>Senior Specialist</p>
-                </div>
-              </div>
-              <Link to="/doctors" className="btn-view-doctors">View All Doctors</Link>
-            </div>
-            
-            {/* Emergency Line Card */}
             <div className="sidebar-widget emergency-widget">
-              <h3 className="emergency-title">24/7 Emergency</h3>
-              <p>For immediate medical assistance, contact our emergency department.</p>
-              <a href="tel:+919035515866" className="emergency-call-btn">
-                Call Now
+              <h3 className="emergency-title">Need Eye Care?</h3>
+              <p>Contact {hospitalInfo.name}, Mysuru for consultations and enquiries.</p>
+              <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="emergency-call-btn">
+                Call {hospitalInfo.phonePrimaryDisplay}
               </a>
             </div>
           </aside>

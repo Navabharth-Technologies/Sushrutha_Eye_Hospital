@@ -6,6 +6,11 @@
   gap: 20px;
 }
 
+.specialities-header .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .header-content {
   max-width: 800px;
 }
@@ -24,18 +29,19 @@
 .specialities-image-grid {
   display: grid;
   grid-template-columns: repeat(1, 1fr);
-  gap: 30px;
+  gap: 24px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .specialities-image-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .specialities-image-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
   }
 }
 

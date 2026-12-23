@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import './Navbar.css';
-import logo from '../assets/images/logo.png';
-import { specialties } from '../data/specialties';
+import logo from '../assets/images/SEHLogo.png';
+import { specialties, supportiveServices } from '../data/specialties';
+import { hospitalInfo } from '../data/hospitalInfo';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -32,20 +33,20 @@ const Navbar = () => {
 
   return (
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
-      {/* Emergency Top Bar */}
+      {/* Top Info Bar */}
       <div className="top-bar">
         <div className="container top-bar-container">
           <div className="top-bar-left">
             <span className="top-bar-text emergency-text">
-              <span className="pulse-dot"></span> 
-              Emergency: <a href="tel:+919035515866" className="emergency-link">+91 9035515866</a>
+              <span className="pulse-dot"></span>
+              Reception: <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="emergency-link">{hospitalInfo.phonePrimaryDisplay}</a>
             </span>
             <span className="top-bar-text">
-              Call Desk: <a href="tel:+919035515867" className="call-desk-link">+91 9035515867</a>
+              Enquiry: <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="call-desk-link">{hospitalInfo.phoneSecondaryDisplay}</a>
             </span>
           </div>
           <div className="top-bar-right">
-            <span className="top-bar-text">Working Hours: Mon - Sun (24/7 Support)</span>
+            <span className="top-bar-text">Dewans Road, Mysuru • Trusted Eye Care Since {hospitalInfo.established}</span>
           </div>
         </div>
       </div>
@@ -57,64 +58,63 @@ const Navbar = () => {
             closeMenu();
             window.scrollTo(0, 0);
           }}>
-            <img src={logo} alt="Northwest Hospital" className="logo-img" />
+            <img src={logo} alt={hospitalInfo.name} className="logo-img" />
           </Link>
 
           <div className={`nav-links ${mobileMenuOpen ? 'nav-links-open' : ''}`}>
             <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`} onClick={closeMenu}>Home</Link>
             <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`} onClick={closeMenu}>About Us</Link>
-            
-            {/* Mega Menu Dropdown */}
+
+            {/* Clinical & Supportive Services Mega Menu */}
             <div className="nav-item-dropdown">
-              <span className={`nav-link ${location.pathname.startsWith('/specialities') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}} onClick={() => toggleDropdown('specialities')}>
-                Our Specialities <ChevronDown size={14} style={{ transform: activeDropdown === 'specialities' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
+              <span
+                className={`nav-link ${location.pathname.startsWith('/specialities') || location.pathname.startsWith('/supportive-services') || location.pathname === '/equipments' ? 'active' : ''}`}
+                style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                onClick={() => toggleDropdown('services')}
+              >
+                Services <ChevronDown size={14} style={{ transform: activeDropdown === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
               </span>
-              <div className={`mega-menu ${activeDropdown === 'specialities' ? 'mobile-open' : ''}`}>
+              <div className={`mega-menu ${activeDropdown === 'services' ? 'mobile-open' : ''}`}>
                 <div className="mega-menu-grid">
                   <div className="mega-menu-col">
-                    {specialties.slice(0, 8).map(spec => (
+                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'var(--color-teal)', marginBottom: '6px', display: 'block' }}>Clinical Services</span>
+                    {specialties.slice(0, 5).map(spec => (
                       <Link key={spec.id} to={`/specialities/${spec.slug}`} onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/specialities/' + spec.slug ? 'active' : ''}`}>
                         {spec.name}
                       </Link>
                     ))}
                   </div>
                   <div className="mega-menu-col">
-                    {specialties.slice(8, 18).map(spec => (
+                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'transparent', marginBottom: '6px', display: 'block' }}>Clinical</span>
+                    {specialties.slice(5).map(spec => (
                       <Link key={spec.id} to={`/specialities/${spec.slug}`} onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/specialities/' + spec.slug ? 'active' : ''}`}>
                         {spec.name}
                       </Link>
                     ))}
                   </div>
                   <div className="mega-menu-col">
-                    {specialties.slice(18).map(spec => (
-                      <Link key={spec.id} to={`/specialities/${spec.slug}`} onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/specialities/' + spec.slug ? 'active' : ''}`}>
-                        {spec.name}
+                    <span className="mega-menu-label" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: 'var(--color-teal)', marginBottom: '6px', display: 'block' }}>Supportive Services</span>
+                    {supportiveServices.map(srv => (
+                      <Link key={srv.slug} to={srv.path} onClick={closeMenu} className={`mega-menu-link ${location.pathname === srv.path ? 'active' : ''}`}>
+                        {srv.name}
                       </Link>
                     ))}
+                    <Link to="/equipments" onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/equipments' ? 'active' : ''}`} style={{ fontWeight: 600, marginTop: '6px' }}>
+                      Our Equipments
+                    </Link>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="nav-item-dropdown">
-              <span className={`nav-link ${(location.pathname === '/critical-care' || location.pathname === '/radiology' || location.pathname === '/pharmacy' || location.pathname === '/laboratory' || location.pathname === '/ambulance') ? 'active' : ''}`} style={{cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'}} onClick={() => toggleDropdown('emergency')}>
-                Emergency Services <ChevronDown size={14} style={{ transform: activeDropdown === 'emergency' ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
-              </span>
-              <div className={`simple-dropdown ${activeDropdown === 'emergency' ? 'mobile-open' : ''}`}>
-                <Link to="/critical-care" className={`simple-dropdown-link ${location.pathname === '/critical-care' ? 'active' : ''}`} onClick={closeMenu}>Critical Care</Link>
-                <Link to="/radiology" className={`simple-dropdown-link ${location.pathname === '/radiology' ? 'active' : ''}`} onClick={closeMenu}>Radiology</Link>
-                <Link to="/pharmacy" className={`simple-dropdown-link ${location.pathname === '/pharmacy' ? 'active' : ''}`} onClick={closeMenu}>Pharmacy</Link>
-                <Link to="/laboratory" className={`simple-dropdown-link ${location.pathname === '/laboratory' ? 'active' : ''}`} onClick={closeMenu}>Laboratory</Link>
-                <Link to="/ambulance" className={`simple-dropdown-link ${location.pathname === '/ambulance' ? 'active' : ''}`} onClick={closeMenu}>Ambulance</Link>
-              </div>
-            </div>
-            
-            <Link to="/doctors" className={`nav-link ${location.pathname === '/doctors' ? 'active' : ''}`} onClick={closeMenu}>Doctors</Link>
+            <Link to="/insurance" className={`nav-link ${location.pathname === '/insurance' ? 'active' : ''}`} onClick={closeMenu}>Insurance</Link>
+            <Link to="/doctors" className={`nav-link ${location.pathname.startsWith('/doctors') ? 'active' : ''}`} onClick={closeMenu}>Our Doctors</Link>
+            <Link to="/blogs" className={`nav-link ${location.pathname.startsWith('/blogs') ? 'active' : ''}`} onClick={closeMenu}>Blog</Link>
             <Link to="/contact" className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`} onClick={closeMenu}>Contact Us</Link>
           </div>
 
           <div className="nav-actions">
-            <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle Menu">
               {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>

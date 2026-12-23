@@ -1,19 +1,19 @@
 .blogs-page {
-  font-family: 'Inter', sans-serif;
-  background-color: #f8fbfa;
+  font-family: var(--font-family-main);
+  background-color: #F4F8FC;
 }
 
 /* Simple Header */
 .blogs-simple-header {
   padding: 60px 0 20px 0;
   text-align: center;
-  background-color: #f8fbfa;
+  background-color: #F4F8FC;
 }
 
 .blogs-simple-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #0d2b4d;
+  color: #1D2A5C;
   margin-bottom: 12px;
 }
 
@@ -31,29 +31,32 @@
 
 .blogs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
 .blog-card {
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(29, 42, 92, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
   flex-direction: column;
-  border: 1px solid #eaeaea;
+  height: 100%;
+  border: 1px solid var(--color-border);
 }
 
 .blog-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 169, 157, 0.1);
+  border-color: var(--color-teal);
+  box-shadow: 0 14px 28px rgba(22, 157, 216, 0.14);
 }
 
 .blog-card-image-wrapper {
   position: relative;
-  height: 260px;
+  height: 210px;
   overflow: hidden;
 }
 
@@ -72,7 +75,7 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  background: #00a99d;
+  background: #169DD8;
   color: #fff;
   padding: 4px 12px;
   border-radius: 20px;
@@ -105,7 +108,7 @@
 
 .blog-card-title {
   font-size: 1.15rem;
-  color: #0d2b4d;
+  color: #1D2A5C;
   margin-bottom: 20px;
   line-height: 1.4;
   font-weight: 600;
@@ -123,7 +126,7 @@
 .read-more-link {
   background: none;
   border: none;
-  color: #00a99d;
+  color: #169DD8;
   font-weight: 500;
   font-size: 0.9rem;
   display: flex;
@@ -134,10 +137,16 @@
 }
 
 .read-more-link:hover {
-  color: #0d2b4d;
+  color: #1D2A5C;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
+  .blogs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .blogs-simple-title {
     font-size: 2rem;
   }

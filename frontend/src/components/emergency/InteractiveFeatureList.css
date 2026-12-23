@@ -34,8 +34,8 @@
 }
 
 .em-interactive-item.open {
-  box-shadow: 0 15px 35px rgba(0, 184, 192, 0.1);
-  border-color: rgba(0, 184, 192, 0.2);
+  box-shadow: 0 15px 35px rgba(22, 157, 216, 0.1);
+  border-color: rgba(22, 157, 216, 0.2);
   transform: translateY(-2px);
 }
 
@@ -76,12 +76,12 @@
 
 .em-interactive-item.open .em-interactive-chevron {
   transform: rotate(180deg);
-  background: rgba(0, 184, 192, 0.1);
+  background: rgba(22, 157, 216, 0.1);
   color: var(--color-teal);
 }
 
 .em-interactive-item:hover .em-interactive-chevron {
-  background: rgba(0, 184, 192, 0.05);
+  background: rgba(22, 157, 216, 0.05);
   color: var(--color-teal);
 }
 
@@ -122,7 +122,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  box-shadow: 0 8px 20px rgba(0, 184, 192, 0.25);
+  box-shadow: 0 8px 20px rgba(22, 157, 216, 0.25);
   transform: scale(0.9);
   transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }

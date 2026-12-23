@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import Hero from '../components/home/Hero';
 import WhoWeAre from '../components/home/WhoWeAre';
 import SpecialitiesPreview from '../components/home/SpecialitiesPreview';
@@ -10,19 +10,19 @@ import PatientJourney from '../components/home/PatientJourney';
 import Testimonials from '../components/home/Testimonials';
 import FAQ from '../components/home/FAQ';
 import FinalCTA from '../components/home/FinalCTA';
-import AppointmentModal from '../components/AppointmentModal';
+import { hospitalInfo } from '../data/hospitalInfo';
 
 const Home = () => {
-  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
-
-  const openModal = () => setIsAppointmentModalOpen(true);
-  const closeModal = () => setIsAppointmentModalOpen(false);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = `${hospitalInfo.name} - ${hospitalInfo.tagline}`;
+  }, []);
 
   return (
     <div className="home-page">
-      <Hero onBookAppointment={openModal} />
+      <Hero />
       <WhoWeAre />
-      <SpecialitiesPreview onBookAppointment={openModal} />
+      <SpecialitiesPreview />
       <HospitalVideo />
       <SurgicalSpecialities />
       <EmergencySection />
@@ -30,12 +30,7 @@ const Home = () => {
       <PatientJourney />
       <Testimonials />
       <FAQ />
-      <FinalCTA onBookAppointment={openModal} />
-      
-      <AppointmentModal 
-        isOpen={isAppointmentModalOpen} 
-        onClose={closeModal} 
-      />
+      <FinalCTA />
     </div>
   );
 };

@@ -12,8 +12,8 @@
 
 .doctor-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0, 184, 192, 0.08);
-  border-color: rgba(0, 184, 192, 0.2);
+  box-shadow: 0 12px 25px rgba(22, 157, 216, 0.08);
+  border-color: rgba(22, 157, 216, 0.2);
 }
 
 .doctor-image-wrapper {
@@ -179,7 +179,7 @@
 .btn-view-profile:hover {
   background-color: #f8f9fa;
   color: var(--color-teal);
-  border-color: rgba(0, 184, 192, 0.3);
+  border-color: rgba(22, 157, 216, 0.3);
 }
 
 .btn-book {

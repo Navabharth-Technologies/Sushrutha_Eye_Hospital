@@ -1,27 +1,30 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Calendar, MapPin } from 'lucide-react';
+import { hospitalInfo } from '../../data/hospitalInfo';
 import './FinalCTA.css';
 
-const FinalCTA = ({ onBookAppointment }) => {
+const FinalCTA = () => {
   return (
     <section className="final-cta-section section-padding">
       <div className="container">
         <div className="cta-box">
           <div className="cta-content">
-            <h2 className="cta-title">Emergency Care That Saves Lives</h2>
+            <span className="cta-eyebrow">{hospitalInfo.subTagline}</span>
+            <h2 className="cta-title">{hospitalInfo.tagline}</h2>
             <p className="cta-description">
-              Our 24×7 trauma and emergency team is ready. Call now or book your appointment.
+              Visit or contact {hospitalInfo.name}, Dewans Road, Mysuru — trusted eye care since {hospitalInfo.established}.
             </p>
           </div>
-          
+
           <div className="cta-actions">
-            <a href="tel:+919035515866" className="btn btn-red cta-btn">
-              <Phone size={18} className="btn-icon" /> Call Emergency
+            <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="cta-btn cta-btn-call">
+              <Phone size={18} className="btn-icon" /> Call {hospitalInfo.phonePrimaryDisplay}
             </a>
-            <button onClick={onBookAppointment} className="btn btn-primary cta-btn" style={{ cursor: 'pointer', border: 'none', fontFamily: 'inherit' }}>
+            <Link to="/contact" className="cta-btn cta-btn-white">
               <Calendar size={18} className="btn-icon" /> Book Appointment
-            </button>
-            <a href="https://maps.google.com/?q=Northwest+Hospital+Rajajinagar" target="_blank" rel="noreferrer" className="btn btn-outline-white cta-btn">
+            </Link>
+            <a href={hospitalInfo.mapsUrl} target="_blank" rel="noreferrer" className="cta-btn btn-outline-white">
               <MapPin size={18} className="btn-icon" /> Get Directions
             </a>
           </div>

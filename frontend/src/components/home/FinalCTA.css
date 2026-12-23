@@ -1,18 +1,18 @@
 .final-cta-section {
   background-color: var(--color-white);
-  padding: 60px 0;
+  padding: 64px 0 80px;
 }
 
 .cta-box {
-  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
-  border-radius: var(--radius-lg);
-  padding: 60px 40px;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-indigo, #333292) 50%, var(--color-teal) 100%);
+  border-radius: 20px;
+  padding: 56px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 40px;
-  box-shadow: 0 20px 40px rgba(0, 184, 192, 0.2);
+  gap: 30px;
+  box-shadow: 0 22px 46px rgba(29, 42, 92, 0.18);
   position: relative;
   overflow: hidden;
 }
@@ -20,30 +20,56 @@
 .cta-box::before {
   content: '';
   position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 200px;
-  height: 200px;
-  background: rgba(255, 255, 255, 0.1);
+  top: -80px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-box::after {
+  content: '';
+  position: absolute;
+  bottom: -90px;
+  left: -50px;
+  width: 220px;
+  height: 220px;
+  background: rgba(96, 200, 224, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .cta-content {
   position: relative;
   z-index: 1;
+  max-width: 720px;
+}
+
+.cta-eyebrow {
+  display: inline-block;
+  color: #60C8E0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
 .cta-title {
-  color: white;
-  font-size: 1.875rem;
-  font-weight: 700;
-  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  margin: 0 0 12px;
 }
 
 .cta-description {
   color: rgba(255, 255, 255, 0.9);
-  font-size: 1rem;
-  max-width: 500px;
+  font-size: 1.02rem;
+  max-width: 620px;
   margin: 0 auto;
   line-height: 1.6;
 }
@@ -51,24 +77,30 @@
 .cta-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   position: relative;
   z-index: 1;
   width: 100%;
+  max-width: 340px;
 }
 
 .cta-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  padding: 0 24px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  height: 46px;
-  border-radius: var(--radius-sm);
-  transition: all 0.3s ease;
+  padding: 0 26px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  height: 48px;
+  border-radius: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
   text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
 }
 
 .cta-btn .btn-icon {
@@ -76,41 +108,49 @@
   flex-shrink: 0;
 }
 
+.cta-btn-call {
+  background: var(--color-red, #E63946);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.35);
+}
+
+.cta-btn-call:hover {
+  background: #c92a37;
+  color: #ffffff;
+}
+
+.cta-btn-white {
+  background: #ffffff;
+  color: var(--color-navy);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+
+.cta-btn-white:hover {
+  background: #EEF6FC;
+  color: var(--color-navy);
+}
+
 .btn-outline-white {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 2px solid white;
-  color: white;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
 }
 
 .btn-outline-white:hover {
-  background: white;
+  background: #ffffff;
   color: var(--color-navy);
 }
 
 @media (min-width: 768px) {
+  .cta-box {
+    padding: 64px 56px;
+  }
+
   .cta-actions {
     flex-direction: row;
     justify-content: center;
+    align-items: center;
     width: auto;
-  }
-}
-
-@media (min-width: 992px) {
-  .cta-box {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-    padding: 60px;
-  }
-  
-  .cta-description {
-    margin: 0;
+    max-width: none;
   }
 }

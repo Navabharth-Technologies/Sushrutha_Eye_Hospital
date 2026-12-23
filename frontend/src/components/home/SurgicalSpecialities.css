@@ -1,121 +1,170 @@
 .surgical-specialities-section {
-  background-color: white;
-  padding: 80px 0;
+  background-color: #ffffff;
+  padding: 92px 0;
 }
 
-.carousel-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin: 0 -20px; /* Offset to allow arrows some space on smaller screens if needed */
+.facility-section-header {
+  text-align: left;
+  margin: 0 0 48px;
 }
 
-.carousel-container {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  padding: 20px;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-  flex-grow: 1;
-}
-
-.carousel-container::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
-}
-
-.surgical-card {
-  flex: 0 0 calc(33.333% - 16px);
-  min-width: 280px; /* Minimum width for mobile */
-  scroll-snap-align: start;
-  background: white;
-  border-radius: 6px;
-  border: 1px solid var(--color-border);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-  display: flex;
-  flex-direction: column;
-  padding: 12px; /* White gap around image */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.surgical-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-}
-
-.surgical-card-img-placeholder {
-  width: 100%;
-  height: 220px;
-  background: linear-gradient(135deg, var(--color-bg-light) 0%, #e2e8f0 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  overflow: hidden;
-}
-
-.surgical-card-content {
-  padding: 24px 8px 8px 8px;
-  text-align: center;
-}
-
-.surgical-card-title {
-  font-size: 1.125rem;
-  font-weight: 700;
+.facility-main-title {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 800;
   color: var(--color-navy);
-  margin-bottom: 8px;
-}
-
-.surgical-card-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
   margin: 0;
 }
 
-/* Carousel Controls */
-.carousel-control {
-  background: white;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
+.facility-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+.facility-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+/* Borderless architectural sketch gallery floating seamlessly on white */
+.facility-sketch-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: transparent;
+  border-radius: 14px;
+  padding: 12px 14px 20px;
+  border: 1px solid transparent;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  height: 100%;
+}
+
+.facility-sketch-card:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.facility-sketch-art-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-navy);
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
-  z-index: 10;
-  flex-shrink: 0;
-  margin: 0 10px;
+  overflow: visible;
 }
 
-.carousel-control:hover {
+.facility-sketch-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.facility-sketch-card:hover .facility-sketch-art {
+  transform: scale(1.08);
+}
+
+.facility-sketch-body {
+  padding: 18px 8px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+/* Distinct refined typography contrasting cleanly against the bold navy section title */
+.facility-sketch-title {
+  position: relative;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-light-aqua, #4780BB);
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  margin: 0;
+  padding-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.facility-sketch-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
   background: var(--color-teal);
-  color: white;
-  border-color: var(--color-teal);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  opacity: 0.55;
+  transition: width 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+}
+
+.facility-sketch-card:hover .facility-sketch-title {
+  color: var(--color-navy);
+}
+
+.facility-sketch-card:hover .facility-sketch-title::after {
+  width: 56px;
+  opacity: 1;
+  background: var(--color-teal);
+}
+
+.facility-sketch-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 12px 0 14px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.facility-sketch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-teal);
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.facility-sketch-card:hover .facility-sketch-link {
+  color: var(--color-navy);
+  gap: 10px;
 }
 
 @media (max-width: 991px) {
-  .surgical-card {
-    flex: 0 0 calc(50% - 12px);
+  .facility-grid-top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .facility-grid-bottom {
+    max-width: 100%;
+    gap: 28px;
   }
 }
 
-@media (max-width: 767px) {
-  .surgical-card {
-    flex: 0 0 100%;
-  }
-  .carousel-control {
-    display: none; /* Hide arrows on mobile, users can swipe naturally */
+@media (max-width: 640px) {
+
+  .facility-grid-top,
+  .facility-grid-bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }

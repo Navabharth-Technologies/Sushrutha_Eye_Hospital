@@ -1,71 +1,87 @@
 import React, { useEffect } from 'react';
+import { MapPin, Mail, Phone } from 'lucide-react';
+import { hospitalInfo } from '../data/hospitalInfo';
 import './Legal.css';
 
 const PrivacyPolicy = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = `Privacy Policy - ${hospitalInfo.name}`;
   }, []);
 
   return (
     <div className="legal-page">
       <section className="legal-hero">
         <div className="container">
-          <h1 className="legal-title" style={{ animation: 'fadeInUp 0.6s ease forwards' }}>Privacy Policy</h1>
-          <p className="legal-subtitle" style={{ animation: 'fadeInUp 0.6s ease 0.2s forwards', opacity: 0 }}>
-            How Northwest Hospital protects and manages your data.
+          <span className="legal-eyebrow">Legal &amp; Privacy</span>
+          <h1 className="legal-title">Privacy Policy</h1>
+          <p className="legal-subtitle">
+            How {hospitalInfo.name} collects, protects, and handles your personal information.
           </p>
+          <span className="legal-meta">Last Updated: December 2026</span>
         </div>
       </section>
 
       <div className="container">
-        <div className="legal-content-container" style={{ animation: 'fadeIn 0.8s ease 0.4s forwards', opacity: 0 }}>
-          <h2>1. Introduction</h2>
-          <p>
-            At Northwest Hospital, we are committed to protecting the privacy and security of our patients, website visitors, and community members. This Privacy Policy outlines how we collect, use, protect, and handle your Personally Identifiable Information (PII) and Protected Health Information (PHI) when you use our website or services.
-          </p>
+        <div className="legal-content-container">
+          <section className="legal-section">
+            <h2><span className="legal-num">01</span> Introduction</h2>
+            <p>
+              At {hospitalInfo.name}, we are committed to protecting the privacy and security of our patients, website visitors, and families. This Privacy Policy explains how personal details submitted through our website (<strong>{hospitalInfo.domain}</strong>) are handled.
+            </p>
+          </section>
 
-          <h2>2. Information We Collect</h2>
-          <p>
-            We may collect information from you when you register on our site, book appointment, subscribe to a newsletter, fill out a form, or enter information on our site.
-          </p>
-          <ul>
-            <li><strong>Personal Details:</strong> Name, email address, mailing address, phone number, and other contact details.</li>
-            <li><strong>Health Information:</strong> Medical history, consultation notes, test results, and appointment details, which are protected strictly under healthcare regulations.</li>
-            <li><strong>Usage Data:</strong> Information about how you use our website, including your IP address, browser type, and operating system, collected through cookies.</li>
-          </ul>
+          <section className="legal-section">
+            <h2><span className="legal-num">02</span> Information We Collect</h2>
+            <p>
+              We only collect information you voluntarily provide when submitting an enquiry form or contacting our reception desk, including:
+            </p>
+            <ul>
+              <li>Full name and phone number</li>
+              <li>Email address (optional)</li>
+              <li>Preferred consultation date, enquiry type, and message details</li>
+            </ul>
+          </section>
 
-          <h2>3. How We Use Your Information</h2>
-          <p>
-            The information we collect is used in the following ways:
-          </p>
-          <ul>
-            <li>To personalize your experience and deliver the type of content and services in which you are most interested.</li>
-            <li>To securely process appointment bookings, consultations, and medical records management.</li>
-            <li>To improve our website in order to better serve you.</li>
-            <li>To send periodic emails regarding your appointments or other health-related services.</li>
-          </ul>
+          <section className="legal-section">
+            <h2><span className="legal-num">03</span> How We Use Your Information</h2>
+            <ul>
+              <li>To respond promptly to consultation, treatment, and insurance enquiries.</li>
+              <li>To coordinate appointment requests through our reception desk.</li>
+              <li>To improve our website clarity and patient communication experience.</li>
+            </ul>
+          </section>
 
-          <h2>4. Data Protection and Security</h2>
-          <p>
-            Your personal information is contained behind secured networks and is only accessible by a limited number of persons who have special access rights to such systems, and are required to keep the information confidential. All sensitive/credit information and medical data you supply is encrypted via Secure Socket Layer (SSL) technology.
-          </p>
+          <section className="legal-section">
+            <h2><span className="legal-num">04</span> Data Protection &amp; Confidentiality</h2>
+            <p>
+              We do not sell, rent, or trade your personal information with third parties. Access to enquiry details is restricted to authorised hospital staff solely to assist with your eye care request.
+            </p>
+          </section>
 
-          <h2>5. Third-Party Disclosure</h2>
-          <p>
-            We do not sell, trade, or otherwise transfer your Personally Identifiable Information to outside parties unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users, so long as those parties agree to keep this information confidential and secure.
-          </p>
-
-          <h2>6. Contacting Us</h2>
-          <p>
-            If there are any questions regarding this privacy policy, you may contact us using the information below:
-          </p>
-          <p>
-            <strong>Northwest Hospital</strong><br/>
-            #61, 20th Main Rd, Near Metro Station,<br/>
-            1st Block Rajajinagar, Bengaluru, Karnataka 560010<br/>
-            Email: info@northwesthospitals.com<br/>
-            Phone: +91 9035515866
-          </p>
+          <section className="legal-section">
+            <h2><span className="legal-num">05</span> Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please reach out to us:</p>
+            <div className="legal-contact-card">
+              <strong>{hospitalInfo.name}</strong>
+              <div className="legal-contact-row">
+                <MapPin size={16} />
+                <a href={hospitalInfo.mapsUrl} target="_blank" rel="noreferrer">{hospitalInfo.address}</a>
+              </div>
+              <div className="legal-contact-row">
+                <Mail size={16} />
+                <a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a>
+              </div>
+              <div className="legal-contact-row">
+                <Phone size={16} />
+                <span>
+                  <a href={`tel:+91${hospitalInfo.phonePrimary}`}>{hospitalInfo.phonePrimaryDisplay}</a>
+                  {'  |  '}
+                  <a href={`tel:+91${hospitalInfo.phoneSecondary}`}>{hospitalInfo.phoneSecondaryDisplay}</a>
+                </span>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

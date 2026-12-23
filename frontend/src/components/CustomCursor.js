@@ -43,8 +43,8 @@ const CustomCursor = () => {
       x: mousePosition.x - 12,
       y: mousePosition.y - 12,
       scale: 2.5,
-      backgroundColor: "rgba(0, 169, 157, 0.4)",
-      border: "1px solid rgba(0, 169, 157, 0)",
+      backgroundColor: "rgba(22, 157, 216, 0.4)",
+      border: "1px solid rgba(22, 157, 216, 0)",
       opacity: 1
     }
   };

@@ -71,12 +71,12 @@
 }
 
 .navy-icon {
-  background: rgba(26, 27, 65, 0.05);
+  background: rgba(29, 42, 92, 0.05);
   color: var(--color-navy);
 }
 
 .teal-icon {
-  background: rgba(0, 184, 192, 0.08);
+  background: rgba(22, 157, 216, 0.08);
   color: var(--color-teal);
 }
 

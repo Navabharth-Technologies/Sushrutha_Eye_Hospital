@@ -2,7 +2,7 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://Navabharath-Technologies.github.io/Northwest_Hospital",
+  "homepage": "https://Navabharth-Technologies.github.io/Sushrutha_Eye_Hospital",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

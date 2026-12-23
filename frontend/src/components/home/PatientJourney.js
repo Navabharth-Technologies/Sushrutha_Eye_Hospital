@@ -3,11 +3,11 @@ import { ArrowDown } from 'lucide-react';
 import './PatientJourney.css';
 
 const steps = [
-  { id: 1, title: 'Emergency / Appointment', desc: 'Rapid intake and triage process.' },
-  { id: 2, title: 'Consultation', desc: 'Expert evaluation by specialists.' },
-  { id: 3, title: 'Diagnosis', desc: 'Advanced imaging and lab tests.' },
-  { id: 4, title: 'Treatment', desc: 'Medical or surgical intervention.' },
-  { id: 5, title: 'Recovery', desc: 'Continuous monitoring and care.' }
+  { id: 1, title: 'Consultation & Enquiry', desc: 'Reach out or visit Dewans Road for your eye exam.' },
+  { id: 2, title: 'Precise Diagnosis', desc: 'Thorough evaluation using modern ophthalmic equipment.' },
+  { id: 3, title: 'Personalised Plan', desc: 'Transparent, affordable treatment options tailored to you.' },
+  { id: 4, title: 'Treatment / Surgery', desc: 'Expert medical care, eyewear, or micro-incision surgery.' },
+  { id: 5, title: 'Recovery & Follow-Up', desc: 'Guided post-op care including English & Kannada videos.' },
 ];
 
 const PatientJourney = () => {
@@ -18,7 +18,7 @@ const PatientJourney = () => {
           <h4 className="section-subtitle">Our Process</h4>
           <h2 className="section-title">Patient Care Journey</h2>
         </div>
-        
+
         <div className="journey-timeline">
           {steps.map((step, index) => (
             <div key={step.id} className="journey-step">

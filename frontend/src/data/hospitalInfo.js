@@ -1,0 +1,120 @@
+export const hospitalInfo = {
+  name: 'Sushrutha Eye Hospital',
+  tagline: 'See Better. Live Better.',
+  subTagline: 'Your Vision. Our Commitment.',
+  established: 1993,
+  founder: 'Dr. C. A. Padma Prabhu',
+  domain: 'sushruthaeyehospital.in',
+  email: 'sushruthaeyehospital12@gmail.com',
+  phonePrimary: '9880789722',
+  phonePrimaryDisplay: '+91 98807 89722',
+  phoneSecondary: '9611291937',
+  phoneSecondaryDisplay: '+91 96112 91937',
+  phoneOfficial: '9448491511',
+  phoneOfficialDisplay: '+91 94484 91511',
+  whatsappNumber: '919880789722',
+  whatsappUrl: 'https://wa.me/919880789722',
+  address: '313, Dewans Road, near Marimallappa College, Dewans mohalla, Chamrajpura, Mysuru, Karnataka 570004',
+  addressLines: [
+    '313, Dewans Road, near Marimallappa College,',
+    'Dewans mohalla, Chamrajpura,',
+    'Mysuru, Karnataka 570004',
+  ],
+  mapsUrl: 'https://maps.app.goo.gl/s5LoSZiQkPjU2Rpg8',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=Sushrutha+Eye+Hospital,+313,+Dewans+Road,+Chamrajpura,+Mysuru,+Karnataka+570004&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  aboutParagraphs: [
+    "Sushrutha Eye Hospital, Mysore, has been providing trusted, comprehensive, and affordable eye care since 1993. Founded by Dr. C. A. Padma Prabhu, we are among Mysore's earliest dedicated eye hospitals. Our experienced team offers complete eye care, including cataract surgery, refractive surgery, glaucoma, retina, cornea, pediatric ophthalmology, squint, uveitis, oculoplasty, diabetic eye care, and emergency services.",
+    'We are also a trusted center for LASIK and PRK laser vision correction, delivering excellent outcomes with advanced technology. For over 30 years, we have remained committed to ethical, compassionate, high-quality, and affordable eye care for patients across Mysore and Karnataka.',
+    'From routine eye examinations to complex surgeries, our focus remains on providing precise diagnosis, personalised treatment and the best possible outcomes. At Sushrutha, we believe that good vision is not just about seeing better – it is about living better.',
+  ],
+  vision:
+    'A top of the league facility, with comprehensive competence to deliver ophthalmic healthcare',
+  missionPoints: [
+    "To achieve superior patient outcomes across all sections of society, with the 'best-in-practice' interplay of professional talents and technological developments",
+    'To keep enriching the envelope of services, with dynamic amalgamations of innovative, transformative and entrepreneurial energies',
+  ],
+  whyChooseUs: [
+    'High-quality care with new-generation equipment and multispeciality expertise',
+    'Total solutions - consultation, diagnosis, treatment, eyewear and medication - under one roof',
+    'Individualized and affordable treatment plans',
+    'Remarkable track record of surgical success',
+    'Company packages and medical insurance facilities',
+    'Social responsibility and ethical practices',
+  ],
+  whyChooseSummary:
+    'With multiple ophthalmic specialties, personalised treatment plans, transparent and affordable care, and a dedicated team that puts patients first, we strive to make quality eye care accessible to everyone. From your first consultation to your recovery, your vision remains our priority.',
+  highlights: [
+    {
+      title: 'Over Three Decades of Trust',
+      desc: 'More than 30 years of dedicated eye care in Mysuru.',
+    },
+    {
+      title: 'Experienced Eye Specialists',
+      desc: 'Skilled ophthalmologists across multiple subspecialties.',
+    },
+    {
+      title: 'Advanced Surgical Technology',
+      desc: 'Modern platforms for cataract, refractive and vitreoretinal surgeries.',
+    },
+    {
+      title: 'Comprehensive Eye Care',
+      desc: 'Diagnostic, medical and surgical eye care across multiple specialties.',
+    },
+    {
+      title: 'Personalised Patient Care',
+      desc: "Individualised treatment and attention to every patient's needs.",
+    },
+    {
+      title: 'Quality Care Within Reach',
+      desc: 'Ethical, transparent and affordable treatment.',
+    },
+  ],
+  contacts: [
+    {
+      name: 'Dr. Pallavi Prabhu',
+      designation: 'Assistant Medical Director',
+      phone: '9448491511',
+      phoneDisplay: '+91 94484 91511',
+      email: 'pallaviprabhu14@gmail.com',
+    },
+    {
+      name: 'Dr. Pranav Prabhu',
+      designation: 'Leadership & Contact',
+      phone: '9611449373',
+      phoneDisplay: '+91 96114 49373',
+      email: 'pranavprabhu64@gmail.com',
+    },
+  ],
+  cataractVideos: [
+    {
+      id: '2R8OD09tqAQ',
+      language: 'English',
+      badge: 'English Guide',
+      headlineTop: 'CATARACT',
+      headlineHighlight: 'POST-OP CARE',
+      headlineBottom: 'INSTRUCTIONS',
+      caption: 'STEP-BY-STEP RECOVERY VIDEO',
+      posterImage: '/images/youtube/poster_en.png',
+      title: 'Sushrutha Eye Hospital Cataract Post Op Instructions in English',
+      thumbnail: '/images/youtube/cataract_en.jpg',
+      url: 'https://www.youtube.com/watch?v=2R8OD09tqAQ',
+      embedUrl: 'https://www.youtube.com/embed/2R8OD09tqAQ?rel=0',
+    },
+    {
+      id: 'LIud9xRlxdA',
+      language: 'ಕನ್ನಡ (Kannada)',
+      badge: 'ಕನ್ನಡ ಮಾರ್ಗದರ್ಶಿ',
+      headlineTop: 'ಕಣ್ಣಿನ ಪೊರೆ',
+      headlineHighlight: 'ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ನಂತರದ',
+      headlineBottom: 'ಆರೈಕೆ ವಿಡಿಯೋ',
+      caption: 'STEP-BY-STEP KANNADA GUIDE',
+      posterImage: '/images/youtube/poster_kn.png',
+      title: 'ಸುಶ್ರುತ ಕಣ್ಣಿನ ಆಸ್ಪತ್ರೆಯ ಕಣ್ಣಿನ ಪೊರೆ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ನಂತರದ ಆರೈಕೆಯ ವಿಡಿಯೋ',
+      thumbnail: '/images/youtube/cataract_kn.jpg',
+      url: 'https://www.youtube.com/watch?v=LIud9xRlxdA',
+      embedUrl: 'https://www.youtube.com/embed/LIud9xRlxdA?rel=0',
+    },
+  ],
+};
+

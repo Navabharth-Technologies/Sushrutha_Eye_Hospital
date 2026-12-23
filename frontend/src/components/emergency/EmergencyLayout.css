@@ -1,10 +1,10 @@
 .emergency-layout {
-  --color-navy: #31336E;
-  --color-teal: #00B8C0;
-  --color-aqua: #5BC6D0;
+  --color-navy: #1D2A5C;
+  --color-teal: #169DD8;
+  --color-aqua: #4780BB;
   --color-gray: #8A8A8A;
   --color-light-bg: #F8F9FA;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   color: #333;
 }
 
@@ -105,8 +105,54 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  box-shadow: 0 10px 20px rgba(0, 184, 192, 0.3);
+  box-shadow: 0 10px 20px rgba(22, 157, 216, 0.3);
   font-size: 0.9rem;
+}
+
+/* Borderless Editorial Sketch Hero (for Supportive Services & Equipments) */
+.emergency-modern-hero.sketch-hero {
+  background: linear-gradient(120deg, #f3f8fc 0%, #ffffff 55%);
+  padding: 3.75rem 0 3.25rem;
+  border-bottom: 1px solid rgba(29, 42, 92, 0.06);
+}
+
+.sketch-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: 0.85rem;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-teal);
+}
+
+.sketch-hero .emergency-hero-subtitle {
+  text-align: left;
+  max-width: 500px;
+}
+
+.sketch-hero-visual {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.sketch-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .btn-primary-em, .btn-secondary-em {
@@ -250,15 +296,22 @@
 }
 
 .em-hex-icon {
-  font-size: 1.8rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(22, 157, 216, 0.12);
   color: var(--color-teal);
-  margin-bottom: 0.75rem;
-  transition: color 0.4s ease, transform 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  transition: color 0.35s ease, background 0.35s ease, transform 0.35s ease;
 }
 
 .em-hexagon:hover .em-hex-icon {
-  color: white;
-  transform: rotate(90deg);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transform: scale(1.08);
 }
 
 .em-hexagon h4 {
@@ -286,7 +339,7 @@
 
 /* Text Banner Layout */
 .em-why-banner {
-  background: linear-gradient(135deg, var(--color-navy), #1a1b41);
+  background: linear-gradient(135deg, var(--color-navy), #333292);
   padding: 2.5rem 2.5rem;
   color: white;
   max-width: 1200px;
@@ -322,7 +375,7 @@
 
 .em-why-banner-check {
   color: var(--color-aqua);
-  background: rgba(0, 184, 192, 0.1);
+  background: rgba(22, 157, 216, 0.1);
   padding: 0.5rem;
   border-radius: 50%;
   display: flex;
@@ -388,7 +441,7 @@
   margin: 0;
 }
 
-/* Why Northwest / Tech / Benefits */
+/* Why Sushrutha Eye Hospital / Tech / Benefits */
 .em-icon-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -404,7 +457,7 @@
 .em-icon-wrap {
   width: 50px;
   height: 50px;
-  background: rgba(0, 184, 192, 0.1);
+  background: rgba(22, 157, 216, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -536,9 +589,22 @@
     flex-direction: column-reverse;
     text-align: center;
     padding: 2rem;
+    gap: 2.5rem;
   }
   .emergency-hero-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+  }
+  .sketch-hero .emergency-hero-subtitle {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sketch-hero-eyebrow {
+    border-left: none;
+    padding-left: 0;
+  }
+  .sketch-hero-visual {
+    max-width: 420px;
   }
   .emergency-hero-ctas {
     justify-content: center;
@@ -559,6 +625,13 @@
 }
 
 @media (max-width: 480px) {
+  .emergency-modern-hero.sketch-hero {
+    padding: 2.25rem 0 2rem;
+  }
+  .emergency-hero-container {
+    padding: 0 1.25rem;
+    gap: 1.75rem;
+  }
   .emergency-hero-ctas {
     flex-direction: column;
     width: 100%;

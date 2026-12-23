@@ -1,10 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Brand Colors */
-  --color-navy: #1a1b41; /* Deepened navy for more elegant contrast */
-  --color-teal: #00B8C0;
-  --color-light-aqua: #5BC6D0;
+  /* Brand Colors (matched to SEHLogo.png — Blue / Navy Blue primary) */
+  --color-navy: #1D2A5C; /* Primary deep navy blue */
+  --color-indigo: #333292; /* Logo deep indigo blue */
+  --color-teal: #169DD8; /* Logo sky blue ("Sushrutha") */
+  --color-blue: #169DD8; /* Alias for logo sky blue */
+  --color-light-aqua: #4780BB; /* Logo steel/royal blue ("Eye") */
+  --color-sky: #60C8E0; /* Logo light sky blue accent */
+  --color-purple: #845A99; /* Logo purple accent ("Hospital") — subtle secondary only */
+  --color-teal-light: #EEF6FC; /* Soft ice blue surface */
   --color-gray: #8A8A8A;
   --color-white: #FFFFFF;
   --color-red: #E63946; /* Emergency only */
@@ -46,6 +51,12 @@ body {
   background-color: var(--color-white);
   color: var(--color-text-main);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-family-main);
 }
 
 h1, h2, h3, h4, h5, h6 {

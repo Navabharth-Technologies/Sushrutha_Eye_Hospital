@@ -1,9 +1,9 @@
 .footer-section {
-  background-color: #1a1b41; /* Deep navy from the reference */
+  background-color: #1D2A5C; /* Primary deep navy blue matching SEHLogo.png */
   color: rgba(255, 255, 255, 0.85);
   padding-top: 60px;
   position: relative;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
 }
 
 .footer-container {
@@ -217,8 +217,8 @@
 /* Responsive */
 @media (min-width: 768px) {
   .footer-specialities-cols {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
   }
   
   .footer-bottom-container {
@@ -228,8 +228,8 @@
 
 @media (min-width: 992px) {
   .footer-container {
-    grid-template-columns: 2fr 4.5fr 1.5fr;
-    gap: 60px;
+    grid-template-columns: 2fr 3fr 1.6fr;
+    gap: 48px;
   }
   
   .footer-heading.text-center {

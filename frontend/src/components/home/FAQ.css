@@ -4,6 +4,7 @@
 
 .faq-container {
   max-width: 900px;
+  margin: 0 auto;
 }
 
 .faq-list {
@@ -35,8 +36,9 @@
   background: transparent;
   border: none;
   text-align: left;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
   color: var(--color-navy);
   cursor: pointer;
   transition: all 0.3s ease;

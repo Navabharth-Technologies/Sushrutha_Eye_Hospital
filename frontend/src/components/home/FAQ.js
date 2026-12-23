@@ -4,85 +4,76 @@ import './FAQ.css';
 
 const faqs = [
   {
-    q: "Is Northwest Hospital available for emergencies 24×7?",
-    a: "Yes, Northwest Hospital offers 24×7 emergency and trauma care in Bangalore. Our emergency department is fully equipped with on-site doctors, trained nursing staff, critical care units, advanced diagnostics, and ambulance support. This ensures immediate medical attention for accidents, injuries, and life-threatening conditions at any time."
+    q: 'Since when has Sushrutha Eye Hospital been serving Mysuru?',
+    a: "Sushrutha Eye Hospital was established in 1993 by Founder Dr. C. A. Padma Prabhu and is among Mysuru's earliest dedicated eye hospitals, offering over three decades of ethical, compassionate, and affordable eye care.",
   },
   {
-    q: "What type of emergencies does Northwest Hospital treat?",
-    a: "Northwest Hospital treats a wide range of emergencies including road traffic accidents, fractures, head injuries, trauma cases, cardiac emergencies, strokes, medical and surgical emergencies. Our multidisciplinary emergency team works swiftly with diagnostic and critical care support to stabilize patients and deliver timely, life-saving treatment."
+    q: 'What clinical eye services are available at Sushrutha Eye Hospital?',
+    a: 'We offer comprehensive clinical eye care services: Cataract Surgery, Myopia Treatment, Refractive Surgeries (LASIK & PRK), Glaucoma, Cornea, Retina (including diabetic eye care), Uvea, Pediatric & Squint, Orbit, Oncology and Oculoplasty, and Contact Lens Clinic.',
   },
   {
-    q: "Where is Northwest Hospital located in Bangalore?",
-    a: "Northwest Hospital is located in Rajajinagar, Bangalore, conveniently situated below Rajajinagar Metro Station. The central location allows easy access for patients from across Bangalore, especially during emergencies, ensuring faster response times and timely medical care when every minute matters."
+    q: 'Are pharmacy, opticals, and laboratory services available in-house?',
+    a: 'Yes. Sushrutha Pharma, Sushrutha Opticals, and our diagnostic Laboratory are all available under one roof so you can complete consultations, tests, eye drops, and eyewear conveniently in one visit.',
   },
   {
-    q: "Does the hospital have ICU and critical care facilities?",
-    a: "Yes, Northwest Hospital is equipped with state-of-the-art Intensive Care Units (ICUs) and critical care facilities, including neonatal ICU services. Our ICUs are supported by experienced intensivists, round-the-clock monitoring, advanced life-support systems, and strict safety protocols to manage critically ill patients effectively."
+    q: 'Do you provide cataract surgery post-op instructions in Kannada and English?',
+    a: 'Yes. Official post-operative instruction videos in both English and Kannada are available directly on our website—on both the Home page and the Cataract Surgery service page.',
   },
   {
-    q: "What diagnostic services are available at Northwest Hospital?",
-    a: "Northwest Hospital offers comprehensive diagnostic and support services including radiology, laboratory investigations, and pharmacy services. Having these essential services enables faster and more accurate diagnosis, helping doctors initiate timely treatment, especially in emergency and critical care situations."
+    q: 'How can I book an appointment at Sushrutha Eye Hospital?',
+    a: 'Please click any "Book Appointment" button to visit our Contact Us page and send an enquiry, or call us directly at +91 98807 89722 or +91 96112 91937 (also available on WhatsApp at 9880789722).',
   },
   {
-    q: "Does Northwest Hospital have experienced doctors and specialists?",
-    a: "Yes, Northwest Hospital is supported by experienced doctors across 40+ medical and surgical specialties. Our specialists are trained at reputed national and international institutions and follow evidence-based medical practices. This ensures patients receive accurate diagnosis, safe treatment, and compassionate care across all departments."
+    q: 'Do you accept medical insurance and company packages?',
+    a: 'Yes. Sushrutha Eye Hospital offers company packages and medical insurance facilities. Visit our Insurance & Cashless page or call reception at +91 98807 89722 to confirm eligibility before your visit.',
   },
   {
-    q: "Is Northwest Hospital equipped for trauma and accident care?",
-    a: "Absolutely. Northwest Hospital is a specialized trauma and accident emergency hospital in Bangalore. We are equipped with emergency operation theatres, advanced imaging, blood bank access, ICU support, and trained trauma teams, ensuring rapid assessment and treatment for accident and injury-related emergencies."
+    q: 'Where is Sushrutha Eye Hospital located?',
+    a: 'We are located at 313, Dewans Road, near Marimallappa College, Dewans mohalla, Chamrajpura, Mysuru, Karnataka 570004.',
   },
-  {
-    q: "Does the hospital offer affordable and accessible treatment?",
-    a: "Yes, Northwest Hospital is committed to delivering high-quality healthcare that is affordable and accessible. We focus on transparent treatment plans, ethical medical practices, and cost-effective care without compromising safety or clinical outcomes, making advanced healthcare accessible to patients from all backgrounds."
-  },
-  {
-    q: "Can I book appointment or contact the hospital easily?",
-    a: "Yes, patients can easily contact Northwest Hospital by phone or walk in directly. Our front-desk and patient support teams assist with appointments, emergency admissions, and treatment guidance, ensuring a smooth and stress-free experience for patients and their families."
-  },
-  {
-    q: "Why should I choose Northwest Hospital for my treatment?",
-    a: "Northwest Hospital combines advanced medical infrastructure, 24×7 emergency services, experienced specialists, modern diagnostics, and compassionate patient care. Our patient-first approach, strong focus on trauma and critical care, and commitment to safety make us a trusted healthcare destination in Bangalore."
-  }
 ];
 
 const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(-1);
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? -1 : index);
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (
     <section className="faq-section section-padding bg-light">
-      <div className="container faq-container">
+      <div className="container">
         <div className="text-center mb-5">
-          <h4 className="section-subtitle">Common Questions</h4>
+          <h4 className="section-subtitle">Got Questions?</h4>
           <h2 className="section-title">Frequently Asked Questions</h2>
         </div>
 
-        <div className="faq-list">
-          {faqs.map((faq, index) => (
-            <div 
-              key={index} 
-              className={`faq-item ${openIndex === index ? 'active' : ''}`}
-            >
-              <button 
-                className="faq-question" 
-                onClick={() => toggleFAQ(index)}
-              >
-                <span>{faq.q}</span>
-                {openIndex === index ? 
-                  <ChevronUp className="faq-icon" size={24} /> : 
-                  <ChevronDown className="faq-icon" size={24} />
-                }
-              </button>
-              <div className="faq-answer-wrapper">
-                <div className="faq-answer">
-                  <p>{faq.a}</p>
+        <div className="faq-container">
+          <div className="faq-list">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <div key={index} className={`faq-item ${isOpen ? 'active' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-question"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleFAQ(index)}
+                  >
+                    <span>{faq.q}</span>
+                    <span className="faq-icon">
+                      {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    </span>
+                  </button>
+                  <div className="faq-answer-wrapper">
+                    <div className="faq-answer">
+                      <p>{faq.a}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

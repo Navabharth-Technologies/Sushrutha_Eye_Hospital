@@ -2,6 +2,6 @@
 .ideal-container { max-width: 1200px; margin: 0 auto; }
 .ideal-container h2 { font-size: 2.2rem; margin-bottom: 40px; text-align: center; color: var(--color-navy); }
 .ideal-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
-.ideal-item { display: flex; gap: 10px; align-items: center; background: var(--color-teal-light); padding: 12px 20px; border-radius: 30px; border: 1px solid rgba(0, 184, 192, 0.2); }
+.ideal-item { display: flex; gap: 10px; align-items: center; background: var(--color-teal-light); padding: 12px 20px; border-radius: 30px; border: 1px solid rgba(22, 157, 216, 0.2); }
 .ideal-icon { color: var(--color-teal); flex-shrink: 0; }
 .ideal-item span { font-size: 1rem; color: var(--color-navy); font-weight: 500; }
