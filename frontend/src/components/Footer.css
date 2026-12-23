@@ -1,7 +1,7 @@
 .footer-section {
   background-color: #1D2A5C; /* Primary deep navy blue matching SEHLogo.png */
   color: rgba(255, 255, 255, 0.85);
-  padding-top: 38px;
+  padding-top: 40px;
   position: relative;
   font-family: var(--font-family-main);
 }
@@ -16,7 +16,7 @@
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .footer-logo-link {
@@ -25,17 +25,18 @@
 }
 
 .footer-logo-img {
-  max-width: 165px;
+  max-width: 175px;
   height: auto;
+  /* Since the uploaded logo is colored, and footer is dark, we can apply brightness and contrast to make it mostly white/light if needed, but we'll try to just display it or make it greyscale/brightness */
   filter: brightness(0) invert(1);
 }
 
 .footer-contact-info {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 0.82rem;
-  line-height: 1.45;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .footer-contact-info p {
@@ -87,7 +88,7 @@
 
 .footer-heading {
   color: white;
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
   margin-bottom: 14px;
 }
@@ -104,7 +105,14 @@
 .footer-specialities-cols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 16px;
+}
+
+.footer-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
 .footer-list {
@@ -113,13 +121,13 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .footer-list li a {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
-  font-size: 0.825rem;
+  font-size: 0.85rem;
   transition: color 0.3s ease;
 }
 
@@ -127,10 +135,14 @@
   color: var(--color-teal);
 }
 
+.mt-4 {
+  margin-top: 24px;
+}
+
 .footer-bottom-bar {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 13px 0;
-  font-size: 0.78rem;
+  padding: 14px 0;
+  font-size: 0.8125rem;
 }
 
 .footer-bottom-container {
@@ -205,14 +217,9 @@
 
 /* Responsive */
 @media (min-width: 768px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 36px;
-  }
-
   .footer-specialities-cols {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 32px;
   }
   
   .footer-bottom-container {
@@ -222,8 +229,8 @@
 
 @media (min-width: 992px) {
   .footer-container {
-    grid-template-columns: 1.8fr 2.4fr 1.25fr 1.15fr;
-    gap: 32px;
+    grid-template-columns: 1.6fr 2fr 1.8fr;
+    gap: 36px;
   }
   
   .footer-heading.text-center {
