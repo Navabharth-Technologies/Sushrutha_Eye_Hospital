@@ -1,9 +1,25 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Microscope, Eye, ScanLine, Sparkles, ShieldCheck, Activity } from 'lucide-react';
 import { hospitalInfo } from '../data/hospitalInfo';
 import FinalCTA from '../components/home/FinalCTA';
 import '../components/emergency/EmergencyLayout.css';
+import './Equipments.css';
+
+const eqCardVariants = {
+  hidden: { opacity: 0, y: 14, filter: 'blur(6px)' },
+  visible: (idx) => ({
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.5,
+      delay: idx * 0.07,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
 
 const equipmentCategories = [
   {
@@ -85,46 +101,23 @@ const Equipments = () => {
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '24px',
-            }}
-          >
+          <div className="eq-grid">
             {equipmentCategories.map((item, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                style={{
-                  background: '#fff',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '16px',
-                  padding: '28px',
-                  boxShadow: '0 8px 24px rgba(29, 42, 92, 0.06)',
-                }}
+                className="eq-card"
+                variants={eqCardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                custom={idx}
               >
-                <div
-                  style={{
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '14px',
-                    background: 'var(--color-teal-light, #EEF6FC)',
-                    color: 'var(--color-teal)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '16px',
-                  }}
-                >
-                  {item.icon}
-                </div>
-                <h3 style={{ fontSize: '1.15rem', marginBottom: '10px', color: 'var(--color-navy)' }}>
-                  {item.title}
-                </h3>
-                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.65, margin: 0 }}>
-                  {item.desc}
-                </p>
-              </div>
+                <span className="eq-optical-scan" aria-hidden="true" />
+                <div className="eq-card-bg-number">0{idx + 1}</div>
+                <div className="eq-icon">{item.icon}</div>
+                <h3 className="eq-title">{item.title}</h3>
+                <p className="eq-desc">{item.desc}</p>
+              </motion.div>
             ))}
           </div>
         </div>

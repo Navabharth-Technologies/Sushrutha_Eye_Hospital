@@ -1,0 +1,162 @@
+/* Editorial 3x2 card grid (formerly Why Choose Us UI) */
+.eq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: rgba(29, 42, 92, 0.08);
+  border: 1px solid rgba(29, 42, 92, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.eq-card {
+  background: #ffffff;
+  padding: 46px 36px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.4s ease;
+  z-index: 1;
+}
+
+.eq-card-bg-number {
+  position: absolute;
+  top: -18px;
+  right: -8px;
+  font-size: 132px;
+  font-weight: 800;
+  color: rgba(22, 157, 216, 0.04);
+  line-height: 1;
+  z-index: -1;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.6s ease;
+  user-select: none;
+}
+
+.eq-card:hover {
+  background: rgba(22, 157, 216, 0.02);
+}
+
+.eq-card:hover .eq-card-bg-number {
+  color: rgba(22, 157, 216, 0.09);
+  transform: scale(1.08) translate(-8px, 8px);
+}
+
+/* Calm slit-lamp optical scan line sweeping gently on hover */
+.eq-optical-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(22, 157, 216, 0.05) 45%,
+    rgba(96, 200, 224, 0.14) 50%,
+    rgba(22, 157, 216, 0.05) 55%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.eq-card:hover .eq-optical-scan {
+  opacity: 1;
+  animation: eqSlitScan 1.1s ease-out forwards;
+}
+
+@keyframes eqSlitScan {
+  0% {
+    left: -45%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+.eq-icon {
+  color: var(--color-teal);
+  margin-bottom: 28px;
+  transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+/* Animated accent line under icon */
+.eq-icon::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 20px;
+  height: 3px;
+  background-color: var(--color-navy);
+  border-radius: 2px;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.eq-card:hover .eq-icon {
+  transform: translateY(-4px);
+}
+
+.eq-card:hover .eq-icon::after {
+  width: 40px;
+  background-color: var(--color-teal);
+}
+
+.eq-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 12px;
+  line-height: 1.38;
+  transition: transform 0.35s ease;
+}
+
+.eq-desc {
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+  line-height: 1.68;
+  font-weight: 400;
+  margin: 0;
+  transition: transform 0.35s ease;
+}
+
+.eq-card:hover .eq-title,
+.eq-card:hover .eq-desc {
+  transform: translateX(6px);
+}
+
+@media (min-width: 768px) {
+  .eq-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .eq-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .eq-card {
+    padding: 34px 24px;
+  }
+
+  .eq-card-bg-number {
+    font-size: 108px;
+  }
+}
