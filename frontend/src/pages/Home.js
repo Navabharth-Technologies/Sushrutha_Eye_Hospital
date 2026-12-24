@@ -10,6 +10,7 @@ import PatientJourney from '../components/home/PatientJourney';
 import Testimonials from '../components/home/Testimonials';
 import FAQ from '../components/home/FAQ';
 import FinalCTA from '../components/home/FinalCTA';
+import RevealOnScroll from '../components/RevealOnScroll';
 import { hospitalInfo } from '../data/hospitalInfo';
 
 const Home = () => {
@@ -21,16 +22,16 @@ const Home = () => {
   return (
     <div className="home-page">
       <Hero />
-      <WhoWeAre />
-      <SpecialitiesPreview />
-      <HospitalVideo />
-      <SurgicalSpecialities />
-      <EmergencySection />
-      <WhyChoose />
-      <PatientJourney />
-      <Testimonials />
-      <FAQ />
-      <FinalCTA />
+      <RevealOnScroll><WhoWeAre /></RevealOnScroll>
+      <RevealOnScroll><SpecialitiesPreview /></RevealOnScroll>
+      <RevealOnScroll><HospitalVideo /></RevealOnScroll>
+      <RevealOnScroll><SurgicalSpecialities /></RevealOnScroll>
+      <RevealOnScroll><EmergencySection /></RevealOnScroll>
+      <RevealOnScroll><WhyChoose /></RevealOnScroll>
+      <RevealOnScroll><PatientJourney /></RevealOnScroll>
+      <RevealOnScroll><Testimonials /></RevealOnScroll>
+      <RevealOnScroll><FAQ /></RevealOnScroll>
+      <RevealOnScroll><FinalCTA /></RevealOnScroll>
     </div>
   );
 };

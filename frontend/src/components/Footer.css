@@ -4,6 +4,25 @@
   padding-top: 40px;
   position: relative;
   font-family: var(--font-family-main);
+  overflow: hidden;
+}
+
+/* Subtle top brand accent bar */
+.footer-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1D2A5C 0%, #169DD8 35%, #60C8E0 50%, #169DD8 65%, #1D2A5C 100%);
+  background-size: 220% 100%;
+  animation: footerShimmer 7s ease-in-out infinite;
+}
+
+@keyframes footerShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .footer-container {
@@ -29,6 +48,12 @@
   height: auto;
   /* Since the uploaded logo is colored, and footer is dark, we can apply brightness and contrast to make it mostly white/light if needed, but we'll try to just display it or make it greyscale/brightness */
   filter: brightness(0) invert(1);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.footer-logo-link:hover .footer-logo-img {
+  transform: scale(1.03);
+  opacity: 0.92;
 }
 
 .footer-contact-info {
@@ -50,6 +75,12 @@
   color: var(--color-teal);
   flex-shrink: 0;
   margin-top: 2px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.footer-contact-info p:hover .footer-icon-inline {
+  transform: scale(1.15);
+  color: var(--color-sky, #60C8E0);
 }
 
 .footer-contact-info a {
@@ -125,14 +156,32 @@
 }
 
 .footer-list li a {
+  position: relative;
+  display: inline-block;
   color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   font-size: 0.85rem;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-list li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--color-sky, #60C8E0);
+  transition: width 0.25s ease;
 }
 
 .footer-list li a:hover {
-  color: var(--color-teal);
+  color: var(--color-sky, #60C8E0);
+  transform: translateX(4px);
+}
+
+.footer-list li a:hover::after {
+  width: 100%;
 }
 
 .mt-4 {
@@ -209,6 +258,28 @@
 
 .float-whatsapp {
   background-color: #25D366; /* WhatsApp Green */
+  position: relative;
+}
+
+.float-whatsapp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: whatsappPulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
 }
 
 .float-phone {

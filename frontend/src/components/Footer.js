@@ -1,17 +1,39 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import './Footer.css';
 import logo from '../assets/images/SEHLogo.png';
 import { specialties, supportiveServices } from '../data/specialties';
 import { hospitalInfo } from '../data/hospitalInfo';
 
+const columnVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (custom) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      delay: custom * 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
 const Footer = () => {
   return (
     <footer className="footer-section">
+      <div className="footer-accent-line" aria-hidden="true" />
       <div className="container footer-container">
 
-        <div className="footer-brand">
+        <motion.div
+          className="footer-brand"
+          variants={columnVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          custom={0}
+        >
           <Link to="/" className="footer-logo-link">
             <img src={logo} alt={hospitalInfo.name} className="footer-logo-img" />
           </Link>
@@ -43,9 +65,16 @@ const Footer = () => {
               <a href={`tel:+91${hospitalInfo.phoneSecondary}`}>{hospitalInfo.phoneSecondaryDisplay}</a>
             </p>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="footer-specialities-group">
+        <motion.div
+          className="footer-specialities-group"
+          variants={columnVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          custom={1}
+        >
           <h4 className="footer-heading text-center">Clinical Services</h4>
           <div className="footer-specialities-cols">
             <ul className="footer-list">
@@ -59,9 +88,16 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="footer-sidebar">
+        <motion.div
+          className="footer-sidebar"
+          variants={columnVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          custom={2}
+        >
           <div className="footer-emergency-links">
             <h4 className="footer-heading">Supportive Services</h4>
             <ul className="footer-list">
@@ -82,11 +118,17 @@ const Footer = () => {
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </div>
-        </div>
+        </motion.div>
 
       </div>
 
-      <div className="footer-bottom-bar">
+      <motion.div
+        className="footer-bottom-bar"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, delay: 0.25 }}
+      >
         <div className="container footer-bottom-container">
           <p className="copyright-text">&copy; 2026 – {hospitalInfo.name}, Mysuru. All Rights Reserved.</p>
           <div className="footer-legal-links">
@@ -95,7 +137,7 @@ const Footer = () => {
             <Link to="/terms-of-use">Terms of Use</Link>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Floating Action Buttons */}
       <div className="floating-actions">
