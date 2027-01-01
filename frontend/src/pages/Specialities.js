@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { specialties, supportiveServices } from '../data/specialties';
 import { hospitalInfo } from '../data/hospitalInfo';
 import { eyeServiceIcons, CataractIcon } from '../components/EyeServiceIcons';
@@ -26,29 +26,37 @@ const Specialities = () => {
             </p>
           </div>
 
-          <div className="specialities-image-grid">
-            {specialties.map((spec) => (
-              <Link to={`/specialities/${spec.slug}`} key={spec.id} className="speciality-image-card">
-                <div className="speciality-img-wrapper">
-                  <img
-                    src={process.env.PUBLIC_URL + spec.image}
-                    alt={spec.name}
-                    className="speciality-img"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.style.background = 'linear-gradient(135deg, #1D2A5C, #169DD8)';
-                    }}
-                  />
-                  <div className="speciality-img-overlay"></div>
+          <div className="specialities-bento-grid">
+            {specialties.map((spec, idx) => (
+              <Link to={`/specialities/${spec.slug}`} key={spec.id} className="speciality-tile">
+                <img
+                  src={process.env.PUBLIC_URL + spec.image}
+                  alt={spec.name}
+                  className="speciality-tile-img"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.style.opacity = '0';
+                  }}
+                />
+                <span className="speciality-tile-accent" aria-hidden="true" />
+                <div className="speciality-tile-scrim" aria-hidden="true" />
+                <div className="speciality-tile-top">
+                  <span className="speciality-tile-icon">
+                    {eyeServiceIcons[spec.slug] || <CataractIcon size={22} />}
+                  </span>
+                  <span className="speciality-tile-index">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-                <div className="speciality-card-content">
-                  <div className="speciality-icon-badge">
-                    {eyeServiceIcons[spec.slug] || <CataractIcon size={24} />}
+                <div className="speciality-tile-bottom">
+                  <div className="speciality-tile-text">
+                    <h3 className="speciality-tile-title">{spec.name}</h3>
+                    <div className="speciality-tile-desc-wrap">
+                      <p className="speciality-tile-desc">{spec.shortDesc}</p>
+                    </div>
                   </div>
-                  <h3 className="speciality-card-title">{spec.name}</h3>
-                  <p className="speciality-card-desc">{spec.shortDesc}</p>
-                  <span className="speciality-card-link">
-                    Learn More <ArrowRight size={16} className="link-arrow" />
+                  <span className="speciality-tile-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} strokeWidth={2.2} />
                   </span>
                 </div>
               </Link>

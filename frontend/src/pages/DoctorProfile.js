@@ -96,23 +96,47 @@ const DoctorProfile = () => {
         <div className="container">
           <div className="profile-details-layout">
             <div className="profile-main-content">
-              <div className="detail-card">
-                <h3 className="detail-card-title">
-                  <User className="detail-icon" size={24} /> Biodata &amp; Overview
-                </h3>
-                <div className="detail-card-body">
-                  <p>{doctor.bio}</p>
+              {doctor.experienceTimeline && doctor.experienceTimeline.length > 0 && (
+                <div className="detail-card">
+                  <h3 className="detail-card-title">
+                    <Clock className="detail-icon" size={24} /> Education &amp; Experience
+                  </h3>
+                  <div className="detail-card-body">
+                    <ul style={{ margin: 0, paddingLeft: '18px', display: 'grid', gap: '10px', lineHeight: 1.6 }}>
+                      {doctor.experienceTimeline.map((entry, idx) => (
+                        <li key={idx}>{entry}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {doctor.expertise && doctor.expertise.length > 0 && (
                 <div className="detail-card">
                   <h3 className="detail-card-title">
-                    <Award className="detail-icon" size={24} /> Role &amp; Focus
+                    <Award className="detail-icon" size={24} /> Field of Expertise
                   </h3>
                   <div className="detail-card-body">
                     <div className="expertise-grid">
                       {doctor.expertise.map((item, index) => (
+                        <div key={index} className="expertise-item">
+                          <CheckCircle className="check-icon" size={18} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {doctor.memberships && doctor.memberships.length > 0 && (
+                <div className="detail-card">
+                  <h3 className="detail-card-title">
+                    <GraduationCap className="detail-icon" size={24} /> Memberships &amp; Fellowships
+                  </h3>
+                  <div className="detail-card-body">
+                    <div className="expertise-grid">
+                      {doctor.memberships.map((item, index) => (
                         <div key={index} className="expertise-item">
                           <CheckCircle className="check-icon" size={18} />
                           <span>{item}</span>
@@ -131,9 +155,15 @@ const DoctorProfile = () => {
                   <strong>Hospital</strong>
                   <span>{hospitalInfo.name}</span>
                 </div>
+                {doctor.designation && (
+                  <div className="sidebar-item">
+                    <strong>Designation</strong>
+                    <span>{doctor.designation}</span>
+                  </div>
+                )}
                 <div className="sidebar-item">
-                  <strong>Designation</strong>
-                  <span>{doctor.designation}</span>
+                  <strong>Qualifications</strong>
+                  <span>{doctor.qualifications}</span>
                 </div>
                 {doctor.phone && (
                   <div className="sidebar-item">

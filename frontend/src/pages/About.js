@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import AboutHero from '../components/about/AboutHero';
 import AboutIntro from '../components/about/AboutIntro';
+import AboutLeadership from '../components/about/AboutLeadership';
 import AboutCapabilities from '../components/about/AboutCapabilities';
 import AboutPhilosophy from '../components/about/AboutPhilosophy';
 import AboutMissionVision from '../components/about/AboutMissionVision';
@@ -17,6 +18,7 @@ const About = () => {
     <div className="about-page">
       <AboutHero />
       <AboutIntro />
+      <AboutLeadership />
       <AboutCapabilities />
       <AboutPhilosophy />
       <AboutMissionVision />

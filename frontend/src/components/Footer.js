@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
+import { InstagramIcon, FacebookIcon, YoutubeIcon } from './SocialIcons';
 import './Footer.css';
 import logo from '../assets/images/SEHLogo.png';
 import { specialties, supportiveServices } from '../data/specialties';
@@ -64,6 +65,47 @@ const Footer = () => {
               <Phone size={16} className="footer-icon-inline" />
               <a href={`tel:+91${hospitalInfo.phoneSecondary}`}>{hospitalInfo.phoneSecondaryDisplay}</a>
             </p>
+            <p>
+              <Clock size={16} className="footer-icon-inline" />
+              <span>
+                {hospitalInfo.timings.map((t, i) => (
+                  <React.Fragment key={i}>{t}{i < hospitalInfo.timings.length - 1 && <br />}</React.Fragment>
+                ))}
+              </span>
+            </p>
+          </div>
+
+          <div className="footer-social" aria-label="Social Media">
+            <a
+              href={hospitalInfo.socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon social-ig"
+              aria-label="Sushrutha Eye Hospital on Instagram"
+              title="Instagram"
+            >
+              <InstagramIcon size={16} />
+            </a>
+            <a
+              href={hospitalInfo.socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon social-fb"
+              aria-label="Sushrutha Eye Hospital on Facebook"
+              title="Facebook"
+            >
+              <FacebookIcon size={16} />
+            </a>
+            <a
+              href={hospitalInfo.socialLinks.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon social-yt"
+              aria-label="Sushrutha Eye Hospital on YouTube"
+              title="YouTube"
+            >
+              <YoutubeIcon size={16} />
+            </a>
           </div>
         </motion.div>
 
@@ -104,7 +146,6 @@ const Footer = () => {
               {supportiveServices.map(srv => (
                 <li key={srv.slug}><Link to={srv.path}>{srv.name}</Link></li>
               ))}
-              <li><Link to="/equipments">Our Equipments</Link></li>
             </ul>
           </div>
 
@@ -112,8 +153,9 @@ const Footer = () => {
             <h4 className="footer-heading">Quick Links</h4>
             <ul className="footer-list">
               <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/equipments">Our Equipments</Link></li>
               <li><Link to="/doctors">Our Doctors</Link></li>
-              <li><Link to="/insurance">Insurance & Cashless</Link></li>
+              <li><Link to="/insurance">Insurance &amp; Cashless</Link></li>
               <li><Link to="/blogs">Blog</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>

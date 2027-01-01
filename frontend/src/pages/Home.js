@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import Hero from '../components/home/Hero';
 import WhoWeAre from '../components/home/WhoWeAre';
+import MysoreHeritageBanner from '../components/home/MysoreHeritageBanner';
 import SpecialitiesPreview from '../components/home/SpecialitiesPreview';
-import HospitalVideo from '../components/home/HospitalVideo';
 import SurgicalSpecialities from '../components/home/SurgicalSpecialities';
-import EmergencySection from '../components/home/EmergencySection';
 import WhyChoose from '../components/home/WhyChoose';
+import NabhAccreditation from '../components/home/NabhAccreditation';
 import PatientJourney from '../components/home/PatientJourney';
 import Testimonials from '../components/home/Testimonials';
 import FAQ from '../components/home/FAQ';
@@ -23,11 +23,11 @@ const Home = () => {
     <div className="home-page">
       <Hero />
       <RevealOnScroll><WhoWeAre /></RevealOnScroll>
+      <RevealOnScroll><MysoreHeritageBanner /></RevealOnScroll>
       <RevealOnScroll><SpecialitiesPreview /></RevealOnScroll>
-      <RevealOnScroll><HospitalVideo /></RevealOnScroll>
       <RevealOnScroll><SurgicalSpecialities /></RevealOnScroll>
-      <RevealOnScroll><EmergencySection /></RevealOnScroll>
       <RevealOnScroll><WhyChoose /></RevealOnScroll>
+      <RevealOnScroll><NabhAccreditation /></RevealOnScroll>
       <RevealOnScroll><PatientJourney /></RevealOnScroll>
       <RevealOnScroll><Testimonials /></RevealOnScroll>
       <RevealOnScroll><FAQ /></RevealOnScroll>

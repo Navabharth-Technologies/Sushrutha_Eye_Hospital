@@ -149,6 +149,10 @@
   .eq-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .eq-card-wide {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 480px) {

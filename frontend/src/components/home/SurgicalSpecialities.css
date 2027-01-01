@@ -1,15 +1,16 @@
 .surgical-specialities-section {
-  background-color: #ffffff;
-  padding: 92px 0;
+  background-color: #f8fbfe;
+  padding: 84px 0;
+  overflow: hidden;
 }
 
 .facility-section-header {
   text-align: left;
-  margin: 0 0 48px;
+  margin: 0 0 32px;
 }
 
 .facility-main-title {
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
   font-weight: 800;
   color: var(--color-navy);
   line-height: 1.2;
@@ -17,154 +18,335 @@
   margin: 0;
 }
 
-.facility-grid-top {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
-  margin-bottom: 40px;
+/* Moveable Real-Image Banner Carousel */
+.facility-carousel {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(29, 42, 92, 0.08);
+  box-shadow: 0 24px 60px rgba(15, 23, 52, 0.14);
+  transform-origin: center;
+  will-change: transform;
 }
 
-.facility-grid-bottom {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 36px;
-  max-width: 740px;
-  margin: 0 auto;
+.facility-carousel-stage {
+  position: relative;
+  height: 440px;
+  background: #131f44;
+  overflow: hidden;
 }
 
-/* Borderless architectural sketch gallery floating seamlessly on white */
-.facility-sketch-card {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  background: transparent;
-  border-radius: 14px;
-  padding: 12px 14px 20px;
-  border: 1px solid transparent;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
-  height: 100%;
-}
-
-.facility-sketch-card:hover {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-
-.facility-sketch-art-wrap {
+.facility-slide {
   width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
-  aspect-ratio: 16 / 9;
-  background: transparent;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.facility-slide-abs {
+  position: absolute;
+  inset: 0;
+}
+
+.facility-img-parallax {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.facility-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.facility-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 52, 0.88) 0%,
+    rgba(24, 38, 82, 0.62) 34%,
+    rgba(24, 38, 82, 0.06) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.facility-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 470px;
+  padding: 52px 32px 52px 52px;
+  color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.facility-slide-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #60c8e0;
+  margin-bottom: 14px;
+}
+
+.facility-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbc003;
+  box-shadow: 0 0 8px rgba(251, 192, 3, 0.75);
+}
+
+.facility-title-mask {
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.facility-slide-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.facility-slide-desc {
+  margin: 0 0 28px;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.facility-slide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbc003;
+  color: #0f1734;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(251, 192, 3, 0.3);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.facility-slide-btn svg {
+  transition: transform 0.22s ease;
+}
+
+.facility-slide-btn:hover {
+  background: #169dd8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(22, 157, 216, 0.38);
+}
+
+.facility-slide-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Bottom-right counter + navigation cluster */
+.facility-controls {
+  position: absolute;
+  bottom: 22px;
+  right: 24px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 52, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.facility-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-right: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.04em;
+  overflow: hidden;
+}
+
+.facility-counter strong {
+  display: inline-block;
+  color: #fbc003;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.facility-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.facility-sketch-art {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transition: transform 0.45s ease;
+.facility-nav-btn:hover {
+  background: #169dd8;
+  border-color: #169dd8;
+  transform: scale(1.06);
 }
 
-.facility-sketch-card:hover .facility-sketch-art {
-  transform: scale(1.08);
+/* Bottom 3-Tab Switcher with shared sliding active highlight */
+.facility-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ffffff;
+  border-top: 1px solid rgba(29, 42, 92, 0.08);
 }
 
-.facility-sketch-body {
-  padding: 18px 8px 4px;
-  text-align: center;
+.facility-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(29, 42, 92, 0.07);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+
+.facility-tab:last-child {
+  border-right: none;
+}
+
+.facility-tab-active-bg {
+  position: absolute;
+  inset: 0;
+  background: #f0f7fd;
+  z-index: 0;
+}
+
+.facility-tab-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1d2a5c 0%, #169dd8 65%, #fbc003 100%);
+  transform-origin: 0% 50%;
+  z-index: 2;
+}
+
+.facility-tab-icon {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eef6fc;
+  color: var(--color-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.facility-tab.active .facility-tab-icon {
+  background: var(--color-navy);
+  color: #fbc003;
+  transform: scale(1.06);
+}
+
+.facility-tab-text {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex: 1;
+  gap: 1px;
+  min-width: 0;
 }
 
-/* Distinct refined typography contrasting cleanly against the bold navy section title */
-.facility-sketch-title {
-  position: relative;
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--color-light-aqua, #4780BB);
-  text-transform: uppercase;
-  letter-spacing: 1.1px;
-  margin: 0;
-  padding-bottom: 10px;
-  transition: color 0.3s ease;
-}
-
-.facility-sketch-title::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--color-teal);
-  opacity: 0.55;
-  transition: width 0.3s ease, opacity 0.3s ease, background 0.3s ease;
-}
-
-.facility-sketch-card:hover .facility-sketch-title {
-  color: var(--color-navy);
-}
-
-.facility-sketch-card:hover .facility-sketch-title::after {
-  width: 56px;
-  opacity: 1;
-  background: var(--color-teal);
-}
-
-.facility-sketch-desc {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  margin: 12px 0 14px;
-  flex: 1;
-  max-width: 320px;
-}
-
-.facility-sketch-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
+.facility-tab-text small {
+  font-size: 0.68rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.08em;
   color: var(--color-teal);
-  transition: gap 0.25s ease, color 0.25s ease;
 }
 
-.facility-sketch-card:hover .facility-sketch-link {
+.facility-tab-text strong {
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--color-navy);
-  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@media (max-width: 991px) {
-  .facility-grid-top {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+/* Tablet & Mobile */
+@media (max-width: 768px) {
+  .surgical-specialities-section {
+    padding: 60px 0;
   }
 
-  .facility-grid-bottom {
+  .facility-carousel-stage {
+    height: 400px;
+  }
+
+  .facility-slide-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 23, 52, 0.35) 0%,
+      rgba(15, 23, 52, 0.88) 72%,
+      rgba(15, 23, 52, 0.96) 100%
+    );
+  }
+
+  .facility-slide-content {
     max-width: 100%;
-    gap: 28px;
+    padding: 36px 22px 72px;
+    margin-top: auto;
   }
-}
 
-@media (max-width: 640px) {
+  .facility-controls {
+    bottom: 14px;
+    right: 16px;
+  }
 
-  .facility-grid-top,
-  .facility-grid-bottom {
+  .facility-tabs {
     grid-template-columns: 1fr;
-    gap: 24px;
+  }
+
+  .facility-tab {
+    border-right: none;
+    border-bottom: 1px solid rgba(29, 42, 92, 0.07);
+    padding: 14px 18px;
+  }
+
+  .facility-tab:last-child {
+    border-bottom: none;
   }
 }

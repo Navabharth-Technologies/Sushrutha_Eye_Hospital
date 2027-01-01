@@ -25,9 +25,11 @@ const SupportiveService = () => {
     return <Navigate to="/supportive-services/sushrutha-pharma" replace />;
   }
 
+  const isSketch = data.heroImage && data.heroImage.includes('/sketches/');
+
   return (
     <div className="emergency-layout">
-      <section className="emergency-modern-hero sketch-hero">
+      <section className={`emergency-modern-hero${isSketch ? ' sketch-hero' : ''}`}>
         <div className="emergency-hero-container">
           <div className="emergency-hero-text-col">
             {data.badge && <span className="sketch-hero-eyebrow">{data.badge}</span>}
@@ -43,17 +45,27 @@ const SupportiveService = () => {
             </div>
           </div>
           <div className="emergency-hero-image-col">
-            <div className="sketch-hero-visual">
-              <img
-                src={process.env.PUBLIC_URL + data.heroImage}
-                alt={data.title}
-                className="sketch-hero-img"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.style.display = 'none';
-                }}
-              />
-            </div>
+            {isSketch ? (
+              <div className="sketch-hero-visual">
+                <img
+                  src={process.env.PUBLIC_URL + data.heroImage}
+                  alt={data.title}
+                  className="sketch-hero-img"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.style.display = 'none';
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="emergency-hero-image-wrapper">
+                <img
+                  src={process.env.PUBLIC_URL + data.heroImage}
+                  alt={data.title}
+                  className="emergency-hero-img"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -70,9 +82,6 @@ const SupportiveService = () => {
               {srv.name}
             </Link>
           ))}
-          <Link to="/equipments" className="emergency-nav-link">
-            Our Equipments
-          </Link>
         </div>
       </div>
 

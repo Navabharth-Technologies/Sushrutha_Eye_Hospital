@@ -12,6 +12,8 @@ import Contact from './pages/Contact';
 import MedicalSpecialty from './pages/specialties/MedicalSpecialty';
 import SupportiveService from './pages/SupportiveService';
 import Equipments from './pages/Equipments';
+import DiagnosticEquipments from './pages/DiagnosticEquipments';
+import TherapeuticEquipments from './pages/TherapeuticEquipments';
 import InsuranceCashless from './pages/InsuranceCashless';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfUse from './pages/TermsOfUse';
@@ -39,6 +41,8 @@ function AnimatedRoutes() {
         <Route path="/specialities/:slug" element={<MedicalSpecialty />} />
         <Route path="/supportive-services/:slug" element={<SupportiveService />} />
         <Route path="/equipments" element={<Equipments />} />
+        <Route path="/equipments/diagnostic" element={<DiagnosticEquipments />} />
+        <Route path="/equipments/therapeutic" element={<TherapeuticEquipments />} />
         <Route path="/insurance" element={<InsuranceCashless />} />
         <Route path="/doctors" element={<Doctors />} />
         <Route path="/doctors/:id" element={<DoctorProfile />} />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle } from 'lucide-react';
 import { hospitalInfo } from '../../data/hospitalInfo';
@@ -72,7 +73,7 @@ const AboutCapabilities = () => {
           </div>
 
           <div className="cap-grid">
-            {hospitalInfo.whyChooseUs.map((point, idx) => (
+            {hospitalInfo.whyChooseUsPoints.map((item, idx) => (
               <motion.div
                 className="cap-item"
                 key={idx}
@@ -83,7 +84,24 @@ const AboutCapabilities = () => {
                 custom={idx}
               >
                 <div className="cap-icon-box"><CheckCircle size={18} /></div>
-                <span>{point}</span>
+                <span>
+                  <strong style={{ color: 'var(--color-navy)' }}>{item.title}</strong>
+                  {' – '}
+                  {item.linkTo ? (
+                    <>
+                      {item.beforeLink}
+                      <Link
+                        to={item.linkTo}
+                        style={{ color: 'var(--color-teal)', fontWeight: 600, textDecoration: 'underline' }}
+                      >
+                        {item.linkText}
+                      </Link>
+                      {item.afterLink}
+                    </>
+                  ) : (
+                    item.text
+                  )}
+                </span>
               </motion.div>
             ))}
           </div>

@@ -35,8 +35,8 @@ const Hero = () => {
       <div className="container hero-container">
         <div className="hero-content text-left">
           <h1 className="hero-title">
-            {hospitalInfo.tagline}<br />
-            {hospitalInfo.subTagline}
+            <span className="hero-title-main">{hospitalInfo.tagline}</span>
+            <span className="hero-title-gold">{hospitalInfo.subTagline}</span>
           </h1>
 
           <h3 className="hero-subtitle">
@@ -44,7 +44,7 @@ const Hero = () => {
           </h3>
 
           <p className="hero-description">
-            Founded by {hospitalInfo.founder}, we offer comprehensive, ethical, and affordable eye care—including cataract surgery, LASIK &amp; PRK refractive surgery, glaucoma, retina, cornea, pediatric &amp; squint, uvea, oculoplasty, diabetic eye care, and emergency services.
+            {hospitalInfo.heroDescription}
           </p>
 
           <div className="hero-actions">
@@ -67,7 +67,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* 4 Info Cards matching template */}
+      {/* 4 Info Cards matching Draft 1 */}
       <div className="container hero-stats-container">
         <div className="hero-stats-wrapper">
           <div className="hero-stat-item">
@@ -79,12 +79,12 @@ const Hero = () => {
             <p className="stat-label">YEARS OF EYE CARE</p>
           </div>
           <div className="hero-stat-item">
-            <h3 className="stat-value">LASIK</h3>
-            <p className="stat-label">PRK &amp; LASER EYE CARE</p>
+            <h3 className="stat-value">3 Lakh+</h3>
+            <p className="stat-label">CATARACT SURGERIES</p>
           </div>
           <div className="hero-stat-item">
-            <h3 className="stat-value">1 Roof</h3>
-            <p className="stat-label">PHARMA, OPTICALS &amp; LAB</p>
+            <h3 className="stat-value">50K+</h3>
+            <p className="stat-label">REFRACTIVE SURGERIES</p>
           </div>
         </div>
       </div>

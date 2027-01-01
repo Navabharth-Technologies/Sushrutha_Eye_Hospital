@@ -13,7 +13,14 @@ const FinalCTA = () => {
             <span className="cta-eyebrow">{hospitalInfo.subTagline}</span>
             <h2 className="cta-title">{hospitalInfo.tagline}</h2>
             <p className="cta-description">
-              Visit or contact {hospitalInfo.name}, Dewans Road, Mysuru — trusted eye care since {hospitalInfo.established}.
+              {hospitalInfo.address}
+              <br />
+              <strong>Timings:</strong> Mon–Sat: 9:30 AM – 6:30 PM &nbsp;|&nbsp; Sun: 9:30 AM – 2:00 PM
+              <br />
+              <strong>Email:</strong>{' '}
+              <a href={`mailto:${hospitalInfo.email}`} style={{ color: '#fff', textDecoration: 'underline' }}>
+                {hospitalInfo.email}
+              </a>
             </p>
           </div>
 

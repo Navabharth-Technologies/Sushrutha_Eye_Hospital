@@ -1,0 +1,199 @@
+/* Modern editorial dark-navy Mysore Palace spotlight band */
+.mh-noir-banner {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #0f1734 0%, #1d2a5c 58%, #16244f 100%);
+  padding: 58px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(96, 200, 224, 0.16);
+  border-bottom: 1px solid rgba(96, 200, 224, 0.16);
+}
+
+/* Ultra-fine architectural coordinate grid */
+.mh-noir-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Soft interactive cursor spotlight tinting the dark background */
+.mh-noir-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 68%) var(--my, 50%),
+    rgba(251, 192, 3, 0.13) 0%,
+    rgba(22, 157, 216, 0.08) 40%,
+    transparent 72%
+  );
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.mh-noir-spotlight.is-active {
+  opacity: 1;
+}
+
+.mh-noir-container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Left Editorial Copy */
+.mh-noir-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.mh-noir-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #60c8e0;
+  margin-bottom: 12px;
+}
+
+.mh-noir-heading {
+  margin: 0 0 18px;
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mh-noir-heading span {
+  color: #fbc003;
+}
+
+.mh-noir-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
+}
+
+.mh-noir-line {
+  width: 34px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #fbc003, #60c8e0);
+  flex-shrink: 0;
+}
+
+/* Right Illuminated Mysore Palace Blueprint */
+.mh-noir-visual {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mh-palace-base {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.24;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Illuminated golden-cyan blueprint masked by cursor OR smooth autonomous sweep */
+.mh-palace-lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(8deg) drop-shadow(0 0 14px rgba(251, 192, 3, 0.5));
+  -webkit-mask-image: radial-gradient(
+    circle 150px at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 85%
+  );
+  mask-image: radial-gradient(
+    circle 150px at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 85%
+  );
+  animation: mhAutoGlow 7s ease-in-out infinite;
+}
+
+.mh-palace-lit.is-active {
+  animation: none;
+}
+
+@keyframes mhAutoGlow {
+  0% {
+    -webkit-mask-image: radial-gradient(circle 135px at 18% 55%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+    mask-image: radial-gradient(circle 135px at 18% 55%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+  }
+  50% {
+    -webkit-mask-image: radial-gradient(circle 165px at 82% 48%, black 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+    mask-image: radial-gradient(circle 165px at 82% 48%, black 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+  }
+  100% {
+    -webkit-mask-image: radial-gradient(circle 135px at 18% 55%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+    mask-image: radial-gradient(circle 135px at 18% 55%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+  }
+}
+
+/* Tablet & Mobile */
+@media (max-width: 991px) {
+  .mh-noir-banner {
+    padding: 46px 0 42px;
+  }
+
+  .mh-noir-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .mh-noir-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .mh-noir-visual {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .mh-noir-banner {
+    padding: 38px 0 34px;
+  }
+
+  .mh-noir-coords {
+    font-size: 0.78rem;
+  }
+
+  .mh-noir-line {
+    width: 22px;
+  }
+}

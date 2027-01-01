@@ -1,16 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ArrowRight, CheckCircle, Navigation, MessageCircle, ShieldCheck, User } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle,
+  Navigation,
+  MessageCircle,
+  ShieldCheck,
+  Clock,
+  User,
+  Calendar,
+  MessageSquare,
+} from 'lucide-react';
+import { InstagramIcon, FacebookIcon, YoutubeIcon } from '../components/SocialIcons';
 import { specialties, supportiveServices } from '../data/specialties';
 import { hospitalInfo } from '../data/hospitalInfo';
 import './Contact.css';
+
+const ENQUIRY_PURPOSES = [
+  'Appointment Request',
+  'Cataract / LASIK & PRK Enquiry',
+  'Insurance & Cashless',
+];
+
+const getOffsetIsoDate = (daysAhead) => {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  return d.toISOString().split('T')[0];
+};
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
-    enquiryType: '',
+    enquiryType: 'Appointment Request',
     date: '',
     message: '',
   });
@@ -33,34 +61,26 @@ const Contact = () => {
       `Hello ${hospitalInfo.name},`,
       '',
       `*New Website Enquiry*`,
-      `*Name:* ${formData.fullName.trim()}`,
-      `*Phone:* ${formData.phone.trim()}`,
-    ];
+      `Name: ${formData.fullName}`,
+      `Phone: ${formData.phone}`,
+      formData.email ? `Email: ${formData.email}` : null,
+      `Purpose: ${formData.enquiryType}`,
+      formData.date ? `Preferred Date: ${formData.date}` : null,
+      `Message: ${formData.message}`,
+    ].filter((line) => line !== null);
 
-    if (formData.email.trim()) {
-      lines.push(`*Email:* ${formData.email.trim()}`);
-    }
-    if (formData.enquiryType) {
-      lines.push(`*Enquiry Type:* ${formData.enquiryType}`);
-    }
-    if (formData.date) {
-      lines.push(`*Preferred Date:* ${formData.date}`);
-    }
-
-    lines.push(`*Message:* ${formData.message.trim()}`);
-
-    const encodedMessage = encodeURIComponent(lines.join('\n'));
-    const url = `https://wa.me/${hospitalInfo.whatsappNumber}?text=${encodedMessage}`;
-
-    setLastWhatsappUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const whatsappUrl = `https://wa.me/${hospitalInfo.whatsappNumber}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+    setLastWhatsappUrl(whatsappUrl);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     setIsSubmitted(true);
     setFormData({
       fullName: '',
       phone: '',
       email: '',
-      enquiryType: '',
+      enquiryType: 'Appointment Request',
       date: '',
       message: '',
     });
@@ -68,22 +88,32 @@ const Contact = () => {
 
   return (
     <div className="contact-page">
-      {/* Hero Section */}
+      {/* Modern Split Hero */}
       <section className="contact-hero">
+        <div className="contact-hero-grid-bg" aria-hidden="true" />
         <div className="container contact-hero-container">
-          <div className="contact-hero-text">
-            <h1 className="contact-title" style={{ animation: 'fadeInUp 0.6s ease forwards' }}>Contact Us &amp; Enquiry</h1>
-            <h2 className="contact-subtitle" style={{ animation: 'fadeInUp 0.6s ease 0.2s forwards', opacity: 0 }}>
+          <motion.div
+            className="contact-hero-text"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="contact-title">
+              <span className="contact-title-dot" />
+              Contact Us &amp; Enquiry
+            </span>
+            <h1 className="contact-subtitle">
               {hospitalInfo.tagline}
               <br />
-              We&apos;re Here to Help
-            </h2>
-            <p className="contact-desc" style={{ animation: 'fadeInUp 0.6s ease 0.4s forwards', opacity: 0 }}>
+              <span>We&apos;re Here to Help</span>
+            </h1>
+            <p className="contact-desc">
               Looking to book a consultation, enquire about cataract surgery, LASIK/PRK, insurance, or reach our team? Contact {hospitalInfo.name}, Dewans Road, Mysuru. Online appointment booking will be integrated with EMR soon—meanwhile please call us, message us on WhatsApp, or submit the enquiry form below.
             </p>
-          </div>
+          </motion.div>
         </div>
-        <div className="contact-hero-image" style={{ animation: 'fadeIn 1s ease 0.6s forwards', opacity: 0 }}>
+
+        <div className="contact-hero-image">
           <img
             src={process.env.PUBLIC_URL + '/images/contact_hero.png'}
             alt="Sushrutha Eye Hospital Reception"
@@ -95,66 +125,94 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Phone Action Bar */}
-      <section className="contact-emergency-bar">
+      {/* Overlapping Floating Glass Reception Dock */}
+      <section className="contact-dock-section">
         <div className="container">
-          <div className="emergency-bar-content">
+          <motion.div
+            className="contact-dock-card"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="emergency-indicator">
-              <span className="pulsing-dot"></span>
-              <h3>Reception &amp; Appointment Enquiry</h3>
+              <span className="pulsing-dot" />
+              <div>
+                <span className="dock-eyebrow">Direct Support</span>
+                <h3>Reception &amp; Appointment Enquiry</h3>
+              </div>
             </div>
+
             <div className="emergency-numbers-wrapper">
-              <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="emergency-number-large">
-                <Phone size={20} />
+              <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="dock-phone-pill is-primary">
+                <Phone size={18} />
                 <div>
                   <span className="emergency-label">Reception / WhatsApp</span>
                   <strong>{hospitalInfo.phonePrimaryDisplay}</strong>
                 </div>
               </a>
-              <div className="emergency-divider"></div>
-              <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="emergency-number-large">
-                <Phone size={20} />
+
+              <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="dock-phone-pill">
+                <Phone size={18} />
                 <div>
                   <span className="emergency-label">Enquiry Line</span>
                   <strong>{hospitalInfo.phoneSecondaryDisplay}</strong>
                 </div>
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Quick Contact Cards */}
+      {/* Modern 4-Column Quick Contact Cards */}
       <section className="contact-quick-cards-premium">
         <div className="container">
           <div className="quick-cards-grid">
             <a href={hospitalInfo.whatsappUrl} target="_blank" rel="noreferrer" className="quick-card">
-              <div className="quick-icon-wrapper" style={{ background: 'rgba(37, 211, 102, 0.14)', color: '#16a34a' }}>
-                <MessageCircle size={22} />
+              <span className="quick-card-sweep" aria-hidden="true" />
+              <div className="quick-card-top">
+                <div className="quick-icon-wrapper is-wa">
+                  <MessageCircle size={22} />
+                </div>
+                <ArrowUpRight size={17} className="quick-arrow" />
               </div>
               <h4>WhatsApp Business</h4>
               <p>{hospitalInfo.phonePrimaryDisplay}</p>
             </a>
 
             <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="quick-card">
-              <div className="quick-icon-wrapper">
-                <Phone size={22} />
+              <span className="quick-card-sweep" aria-hidden="true" />
+              <div className="quick-card-top">
+                <div className="quick-icon-wrapper">
+                  <Phone size={22} />
+                </div>
+                <ArrowUpRight size={17} className="quick-arrow" />
               </div>
               <h4>Official Contact</h4>
               <p>{hospitalInfo.phoneSecondaryDisplay}</p>
             </a>
 
             <a href={`mailto:${hospitalInfo.email}`} className="quick-card">
-              <div className="quick-icon-wrapper">
-                <Mail size={22} />
+              <span className="quick-card-sweep" aria-hidden="true" />
+              <div className="quick-card-top">
+                <div className="quick-icon-wrapper">
+                  <Mail size={22} />
+                </div>
+                <ArrowUpRight size={17} className="quick-arrow" />
               </div>
               <h4>Email Us</h4>
-              <p style={{ wordBreak: 'break-word' }}>{hospitalInfo.email}</p>
+              <p className="quick-email-text">
+                {hospitalInfo.email.split('@')[0]}
+                <wbr />@{hospitalInfo.email.split('@')[1]}
+              </p>
             </a>
 
-            <a href={hospitalInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="quick-card location-card">
-              <div className="quick-icon-wrapper">
-                <Navigation size={22} />
+            <a href={hospitalInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="quick-card">
+              <span className="quick-card-sweep" aria-hidden="true" />
+              <div className="quick-card-top">
+                <div className="quick-icon-wrapper">
+                  <Navigation size={22} />
+                </div>
+                <ArrowUpRight size={17} className="quick-arrow" />
               </div>
               <h4>Location</h4>
               <p>Get Directions</p>
@@ -163,19 +221,21 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Main Interactive Section: Form + Location */}
+      {/* Main Interactive Section: WhatsApp Form + Address & Map */}
       <section className="contact-interactive-premium section-padding">
         <div className="container">
           <div className="section-header text-center mb-5">
+            <h4 className="section-subtitle">Get In Touch</h4>
             <h2 className="section-title">Reach Out to Us</h2>
-            <div className="heading-underline-premium"></div>
           </div>
 
           <div className="interactive-grid-premium">
             <div className="contact-form-container">
+              <span className="contact-form-top-bar" aria-hidden="true" />
               <div className="form-header">
+                <span className="form-eyebrow">Quick Reception Desk</span>
                 <h3>Send an Enquiry / Request Appointment</h3>
-                <p>Our reception desk will get back to you promptly.</p>
+                <p>Select your purpose, fill in your details, and connect straight via WhatsApp.</p>
               </div>
 
               {isSubmitted ? (
@@ -209,49 +269,141 @@ const Contact = () => {
                 </div>
               ) : (
                 <form className="dynamic-contact-form" onSubmit={handleSubmit}>
-                  <div className="form-grid-2">
-                    <div className="form-group">
-                      <label>Full Name *</label>
-                      <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} required placeholder="Your full name" />
+                  {/* 01. Interactive Purpose Chips */}
+                  <div className="form-section-group">
+                    <div className="form-step-label">
+                      <span className="form-step-num">01</span>
+                      <span>How can we help you? *</span>
                     </div>
-                    <div className="form-group">
-                      <label>Phone Number *</label>
-                      <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required placeholder="+91 9XXXX XXXXX" />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label>Email Address</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" />
-                  </div>
-
-                  <div className="form-grid-2">
-                    <div className="form-group">
-                      <label>Enquiry Type *</label>
-                      <select name="enquiryType" value={formData.enquiryType} onChange={handleChange} required>
-                        <option value="" disabled hidden>Select Purpose...</option>
-                        <option value="Appointment Request">Appointment Request</option>
-                        <option value="Cataract / Refractive Enquiry">Cataract / LASIK &amp; PRK Enquiry</option>
-                        <option value="Insurance & Cashless">Insurance &amp; Cashless</option>
-                        <option value="Emergency Eye Support">Emergency Eye Support</option>
-                        <option value="General Enquiry">General Enquiry</option>
-                      </select>
-                    </div>
-                    <div className="form-group">
-                      <label>Preferred Date</label>
-                      <input type="date" name="date" value={formData.date} onChange={handleChange} />
+                    <div className="purpose-chip-grid" role="radiogroup" aria-label="Enquiry purpose">
+                      {ENQUIRY_PURPOSES.map((purpose) => {
+                        const isSelected = formData.enquiryType === purpose;
+                        return (
+                          <button
+                            key={purpose}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            className={`purpose-chip ${isSelected ? 'is-selected' : ''}`}
+                            onClick={() => setFormData((prev) => ({ ...prev, enquiryType: purpose }))}
+                          >
+                            {purpose}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  <div className="form-group">
-                    <label>Message *</label>
-                    <textarea name="message" value={formData.message} onChange={handleChange} required placeholder="How can we help you?" rows="4"></textarea>
+                  {/* 02. Patient Details */}
+                  <div className="form-section-group">
+                    <div className="form-step-label">
+                      <span className="form-step-num">02</span>
+                      <span>Your Contact Details</span>
+                    </div>
+                    <div className="form-grid-2">
+                      <div className="form-group">
+                        <label>Full Name *</label>
+                        <div className="input-icon-wrap">
+                          <User size={16} className="input-field-icon" />
+                          <input
+                            type="text"
+                            name="fullName"
+                            value={formData.fullName}
+                            onChange={handleChange}
+                            required
+                            placeholder="Your full name"
+                          />
+                        </div>
+                      </div>
+                      <div className="form-group">
+                        <label>Phone Number *</label>
+                        <div className="input-icon-wrap">
+                          <Phone size={16} className="input-field-icon" />
+                          <input
+                            type="tel"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            required
+                            placeholder="+91 9XXXX XXXXX"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="form-grid-2">
+                      <div className="form-group">
+                        <label>Email Address</label>
+                        <div className="input-icon-wrap">
+                          <Mail size={16} className="input-field-icon" />
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="your@email.com"
+                          />
+                        </div>
+                      </div>
+                      <div className="form-group">
+                        <div className="date-label-row">
+                          <label>Preferred Date</label>
+                          <div className="date-quick-chips">
+                            <button
+                              type="button"
+                              className={`date-quick-btn ${formData.date === getOffsetIsoDate(0) ? 'is-active' : ''}`}
+                              onClick={() => setFormData((prev) => ({ ...prev, date: getOffsetIsoDate(0) }))}
+                            >
+                              Today
+                            </button>
+                            <button
+                              type="button"
+                              className={`date-quick-btn ${formData.date === getOffsetIsoDate(1) ? 'is-active' : ''}`}
+                              onClick={() => setFormData((prev) => ({ ...prev, date: getOffsetIsoDate(1) }))}
+                            >
+                              Tomorrow
+                            </button>
+                          </div>
+                        </div>
+                        <div className="input-icon-wrap">
+                          <Calendar size={16} className="input-field-icon" />
+                          <input
+                            type="date"
+                            name="date"
+                            value={formData.date}
+                            min={getOffsetIsoDate(0)}
+                            onChange={handleChange}
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  <button type="submit" className="btn btn-primary btn-submit" style={{ gap: '8px' }}>
+                  {/* 03. Message */}
+                  <div className="form-section-group">
+                    <div className="form-step-label">
+                      <span className="form-step-num">03</span>
+                      <span>Your Message *</span>
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <div className="input-icon-wrap is-textarea">
+                        <MessageSquare size={16} className="input-field-icon" />
+                        <textarea
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          required
+                          placeholder="Share symptoms, doctor preference, or any question..."
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="submit" className="btn-contact-submit">
                     <MessageCircle size={18} />
                     <span>Send Enquiry via WhatsApp</span>
-                    <ArrowRight size={18} />
+                    <ArrowRight size={17} />
                   </button>
                 </form>
               )}
@@ -260,13 +412,20 @@ const Contact = () => {
             <div className="location-details-container">
               <div className="location-card-main">
                 <div className="location-header">
-                  <MapPin size={24} className="text-teal" />
-                  <h3>Our Address</h3>
+                  <span className="location-pin-badge">
+                    <MapPin size={20} />
+                  </span>
+                  <div>
+                    <span className="location-eyebrow">Visit Us</span>
+                    <h3>Hospital Address</h3>
+                  </div>
                 </div>
                 <div className="address-body">
                   <p className="address-text">{hospitalInfo.address}</p>
-                  <a href={hospitalInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-premium-action btn-directions">
-                    <Navigation size={18} /> Open in Google Maps
+                  <a href={hospitalInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-directions-modern">
+                    <Navigation size={16} />
+                    <span>Open in Google Maps</span>
+                    <ArrowUpRight size={16} />
                   </a>
                 </div>
               </div>
@@ -287,48 +446,102 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Persons from PDF */}
-      <section className="section-padding bg-light">
+      {/* Modern Split Panel: Timings & Dedicated Enquiry Lines */}
+      <section className="contact-directory-section">
         <div className="container">
-          <div className="text-center mb-5">
-            <h4 className="section-subtitle">Key Contacts</h4>
-            <h2 className="section-title">Hospital Leadership Contacts</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', maxWidth: '820px', margin: '0 auto' }}>
-            {hospitalInfo.contacts.map((person, idx) => (
-              <div
-                key={idx}
-                style={{
-                  background: '#fff',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '16px',
-                  padding: '28px',
-                  boxShadow: '0 8px 24px rgba(29, 42, 92, 0.06)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
-                  <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--color-teal-light, #EEF6FC)', color: 'var(--color-navy)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <User size={22} />
-                  </div>
-                  <div>
-                    <h4 style={{ margin: 0, color: 'var(--color-navy)' }}>{person.name}</h4>
-                    {person.designation && (
-                      <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--color-teal)', fontWeight: 600 }}>{person.designation}</p>
-                    )}
-                  </div>
+          <div className="contact-directory-panel">
+            <div className="directory-navy-col">
+              <div className="directory-col-head">
+                <span className="directory-icon-box">
+                  <Clock size={20} />
+                </span>
+                <div>
+                  <span className="directory-eyebrow">Visiting Hours</span>
+                  <h3>Hospital Timings</h3>
                 </div>
-                <p style={{ margin: '0 0 8px', fontSize: '0.95rem' }}>
-                  <a href={`tel:+91${person.phone}`} style={{ color: 'var(--color-text-main)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <Phone size={15} style={{ color: 'var(--color-teal)' }} /> {person.phoneDisplay}
-                  </a>
-                </p>
-                <p style={{ margin: 0, fontSize: '0.92rem' }}>
-                  <a href={`mailto:${person.email}`} style={{ color: 'var(--color-text-main)', display: 'inline-flex', alignItems: 'center', gap: '8px', wordBreak: 'break-word' }}>
-                    <Mail size={15} style={{ color: 'var(--color-teal)' }} /> {person.email}
-                  </a>
-                </p>
               </div>
-            ))}
+
+              <div className="directory-timings-list">
+                {hospitalInfo.timings.map((line, i) => (
+                  <div key={i} className="directory-timing-item">
+                    {line}
+                  </div>
+                ))}
+              </div>
+
+              <div className="directory-emails-block">
+                <span className="directory-eyebrow">General Queries &amp; Assistance</span>
+                <div className="directory-email-links">
+                  {hospitalInfo.emails.map((em) => (
+                    <a key={em} href={`mailto:${em}`}>
+                      <Mail size={14} />
+                      <span>{em}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="directory-emails-block">
+                <span className="directory-eyebrow">Follow Us</span>
+                <div className="directory-social-row">
+                  <a
+                    href={hospitalInfo.socialLinks.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="directory-social-pill"
+                  >
+                    <InstagramIcon size={15} />
+                    <span>Instagram</span>
+                  </a>
+                  <a
+                    href={hospitalInfo.socialLinks.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="directory-social-pill"
+                  >
+                    <FacebookIcon size={15} />
+                    <span>Facebook</span>
+                  </a>
+                  <a
+                    href={hospitalInfo.socialLinks.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="directory-social-pill"
+                  >
+                    <YoutubeIcon size={15} />
+                    <span>YouTube</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="directory-lines-col">
+              <div className="directory-col-head is-light">
+                <span className="directory-icon-box is-light">
+                  <Phone size={20} />
+                </span>
+                <div>
+                  <span className="directory-eyebrow is-light">Department Desks</span>
+                  <h3>Dedicated Enquiry Lines</h3>
+                </div>
+              </div>
+
+              <div className="directory-lines-grid">
+                {hospitalInfo.enquiryLines.map((line, i) => (
+                  <div key={i} className="directory-line-card">
+                    <span className="directory-line-label">{line.label}</span>
+                    <div className="directory-line-numbers">
+                      {line.numbers.map((num) => (
+                        <a key={num.raw} href={`tel:+91${num.raw}`} className="directory-call-pill">
+                          <Phone size={13} />
+                          <span>{num.display}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -360,7 +573,7 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Supportive Services Banner */}
+      {/* Under-One-Roof Facilities */}
       <section className="contact-emergency-services section-padding bg-light">
         <div className="container text-center">
           <h2 className="section-title mb-5">Under-One-Roof Facilities</h2>

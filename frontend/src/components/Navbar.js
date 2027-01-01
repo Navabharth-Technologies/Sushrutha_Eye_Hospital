@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowUpRight, Clock } from 'lucide-react';
 import './Navbar.css';
 import logo from '../assets/images/SEHLogo.png';
 import { specialties, supportiveServices } from '../data/specialties';
@@ -33,21 +33,31 @@ const Navbar = () => {
 
   return (
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
-      {/* Top Info Bar */}
+      {/* Top Utility Bar — Borderless editorial bar with flush diagonal golden CTA */}
       <div className="top-bar">
-        <div className="container top-bar-container">
+        <div className="top-bar-inner">
           <div className="top-bar-left">
-            <span className="top-bar-text emergency-text">
-              <span className="pulse-dot"></span>
-              Reception: <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="emergency-link">{hospitalInfo.phonePrimaryDisplay}</a>
-            </span>
-            <span className="top-bar-text">
-              Enquiry: <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="call-desk-link">{hospitalInfo.phoneSecondaryDisplay}</a>
+            <a href={`tel:+91${hospitalInfo.phonePrimary}`} className="tb-link tb-link-live">
+              <span className="pulse-dot" aria-hidden="true"></span>
+              <span className="tb-label">Reception</span>
+              <span className="tb-value">{hospitalInfo.phonePrimaryDisplay}</span>
+            </a>
+            <span className="tb-sep" aria-hidden="true" />
+            <a href={`tel:+91${hospitalInfo.phoneSecondary}`} className="tb-link">
+              <span className="tb-label">Enquiry</span>
+              <span className="tb-value">{hospitalInfo.phoneSecondaryDisplay}</span>
+            </a>
+            <span className="tb-sep tb-desktop-only" aria-hidden="true" />
+            <span className="tb-timing tb-desktop-only">
+              <Clock size={12} aria-hidden="true" />
+              <span>Mon–Sat &bull; 9:30 AM – 6:30 PM</span>
             </span>
           </div>
-          <div className="top-bar-right">
-            <span className="top-bar-text">Dewans Road, Mysuru • Trusted Eye Care Since {hospitalInfo.established}</span>
-          </div>
+
+          <Link to="/contact" className="top-bar-cta-wedge" onClick={closeMenu}>
+            <span>Book Appointment</span>
+            <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
@@ -69,7 +79,7 @@ const Navbar = () => {
             <div className="nav-item-dropdown">
               <button
                 type="button"
-                className={`nav-link nav-dropdown-trigger ${location.pathname.startsWith('/specialities') || location.pathname.startsWith('/supportive-services') || location.pathname === '/equipments' ? 'active' : ''}`}
+                className={`nav-link nav-dropdown-trigger ${location.pathname.startsWith('/specialities') || location.pathname.startsWith('/supportive-services') ? 'active' : ''}`}
                 onClick={() => toggleDropdown('services')}
                 aria-expanded={activeDropdown === 'services'}
               >
@@ -101,14 +111,39 @@ const Navbar = () => {
                         {srv.name}
                       </Link>
                     ))}
-                    <Link to="/equipments" onClick={closeMenu} className={`mega-menu-link ${location.pathname === '/equipments' ? 'active' : ''}`} style={{ fontWeight: 600, marginTop: '4px' }}>
-                      Our Equipments
-                    </Link>
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Equipments Dropdown (Diagnostic & Therapeutic) */}
+            <div className="nav-item-dropdown">
+              <button
+                type="button"
+                className={`nav-link nav-dropdown-trigger ${location.pathname.startsWith('/equipments') ? 'active' : ''}`}
+                onClick={() => toggleDropdown('equipments')}
+                aria-expanded={activeDropdown === 'equipments'}
+              >
+                <span>Equipments</span>
+                <ChevronDown size={15} style={{ transform: activeDropdown === 'equipments' ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }} />
+              </button>
+              <div className={`simple-dropdown eq-nav-dropdown ${activeDropdown === 'equipments' ? 'mobile-open' : ''}`}>
+                <Link
+                  to="/equipments/diagnostic"
+                  onClick={closeMenu}
+                  className={`mega-menu-link ${location.pathname === '/equipments/diagnostic' ? 'active' : ''}`}
+                >
+                  Diagnostic
+                </Link>
+                <Link
+                  to="/equipments/therapeutic"
+                  onClick={closeMenu}
+                  className={`mega-menu-link ${location.pathname === '/equipments/therapeutic' ? 'active' : ''}`}
+                >
+                  Therapeutic
+                </Link>
+              </div>
+            </div>
             <Link to="/insurance" className={`nav-link ${location.pathname === '/insurance' ? 'active' : ''}`} onClick={closeMenu}>Insurance</Link>
             <Link to="/doctors" className={`nav-link ${location.pathname.startsWith('/doctors') ? 'active' : ''}`} onClick={closeMenu}>Our Doctors</Link>
             <Link to="/blogs" className={`nav-link ${location.pathname.startsWith('/blogs') ? 'active' : ''}`} onClick={closeMenu}>Blog</Link>

@@ -51,6 +51,13 @@
 }
 .doctors-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 30px;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
 }

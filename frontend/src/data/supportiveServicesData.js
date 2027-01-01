@@ -2,27 +2,44 @@ export const supportiveServicesData = {
   'sushrutha-pharma': {
     title: 'Sushrutha Pharma',
     heroImage: '/images/sketches/pharma_sketch.png',
-    badge: 'In-House Pharmacy',
+    badge: 'Your One-Stop Eye Care Pharmacy',
     heroIntro:
-      'Access genuine ophthalmic medications, lubricating drops, post-operative eye drops, and prescribed treatments conveniently right inside Sushrutha Eye Hospital, Mysuru.',
+      'Conveniently located within Sushrutha Eye Hospital, Sushrutha Pharma provides quick, reliable access to prescribed eye medications and supportive essentials—so you can collect everything you need right after your consultation or procedure without making an extra trip.',
     features: [
-      'Genuine Ophthalmic Medicines',
-      'Post-Operative Eye Care Kits',
-      'Trained Pharmacy Guidance',
-      'Convenient Under-One-Roof Access',
+      'Convenient On-Site Location',
+      'Well-Stocked for Every Eye Care Need',
+      'Authentic, Licensed Sourcing',
+      'Proper Storage & Cold-Chain Care',
+      'Helpful Guidance from Qualified Pharmacists',
     ],
     overview:
-      'Sushrutha Pharma ensures that patients receive the exact medications prescribed by our ophthalmologists without delay. Located within the hospital premises on Dewans Road, Mysuru, our pharmacy supports routine outpatient visits, emergency eye care, and post-surgical recovery with proper dosage guidance and safe storage standards.',
+      'Conveniently located within Sushrutha Eye Hospital, Sushrutha Pharma ensures that patients and attendants can pick up prescribed eye drops, ointments, artificial tears, oral medications, eye-health supplements, and post-operative recovery essentials right after their consultation or procedure without making an extra trip.',
     services: [
-      { title: 'Prescription Eye Drops', description: 'Antibiotic, anti-inflammatory, glaucoma, and allergy eye drops prescribed by your doctor.' },
-      { title: 'Post-Surgery Care Kits', description: 'Complete eye drop regimens and protective care essentials after cataract and eye surgeries.' },
-      { title: 'Lubricants & Dry Eye Care', description: 'Preservative-free artificial tears and soothing formulations for digital eye strain and dry eye.' },
-      { title: 'Dosage Guidance', description: 'Clear instructions on proper drop instillation, spacing, and safe medication storage.' },
+      {
+        title: 'Convenient On-Site Location',
+        description: 'Situated right inside the hospital so patients and attendants can pick up prescriptions easily before heading home.',
+      },
+      {
+        title: 'Well-Stocked for Every Eye Care Need',
+        description: 'Carries a comprehensive range of eye drops, ointments, artificial tears, oral medications, eye-health supplements, and post-operative recovery essentials recommended by our specialists.',
+      },
+      {
+        title: 'Authentic, Licensed Sourcing',
+        description: 'Every medicine is sourced strictly through authorized distributors and licensed pharmaceutical manufacturers to protect patient safety and treatment quality.',
+      },
+      {
+        title: 'Proper Storage & Cold-Chain Care',
+        description: 'Heat- and light-sensitive eye drops are stored under controlled conditions to help preserve their effectiveness until you use them.',
+      },
+      {
+        title: 'Helpful Guidance from Qualified Pharmacists',
+        description: 'Our pharmacy team verifies every prescription and clearly explains dosing schedules, how to space out multiple eye drops, and safe home storage.',
+      },
     ],
     whySushrutha: [
       { title: 'Total Solutions Under One Roof', description: 'Consultation, diagnosis, treatment, eyewear, and medication seamlessly available in one hospital.' },
-      { title: 'Authentic Medications', description: 'Properly stored, quality-assured ophthalmic formulations from trusted manufacturers.' },
-      { title: 'Affordable & Transparent', description: 'Ethical, patient-friendly pricing aligned with our commitment to accessible eye care.' },
+      { title: 'Authentic Medications', description: 'Sourced strictly through authorized distributors and licensed pharmaceutical manufacturers.' },
+      { title: 'Cold-Chain Protection', description: 'Controlled storage preserving effectiveness for heat- and light-sensitive eye drops.' },
     ],
     faqs: [
       {
@@ -31,79 +48,113 @@ export const supportiveServicesData = {
       },
       {
         question: 'Will I receive instructions on how to use post-operative eye drops?',
-        answer: 'Yes. Our pharmacy and nursing teams guide patients and family members clearly on drop timing, spacing between different eye drops, and safe hygiene practices.',
+        answer: 'Yes. Our pharmacy team verifies every prescription and clearly explains dosing schedules, how to space out multiple eye drops, and safe home storage.',
       },
     ],
   },
   'sushrutha-opticals': {
     title: 'Sushrutha Opticals',
     heroImage: '/images/sketches/opticals_sketch.png',
-    badge: 'In-House Optical Store',
+    badge: 'Precision Eyewear Under One Roof',
     heroIntro:
-      'Discover comfortable, durable frames and accurately crafted prescription lenses dispensed directly from your ophthalmologist’s prescription at Sushrutha Opticals.',
+      'Conveniently located within Sushrutha Eye Hospital, Sushrutha Opticals brings accurate prescription eyewear, comfortable frames, and friendly optical guidance together in one place—so you can move straight from your eye check-up to choosing glasses tailored to your vision and everyday routine.',
     features: [
-      'Precision Prescription Lenses',
-      'Wide Range of Frames',
-      'Blue-Light & UV Protection',
-      'Expert Optical Fitting',
+      'Convenient On-Site Location',
+      'Doctor-Coordinated Prescription Accuracy',
+      'Frames for Every Age & Style',
+      'Tailored Lens Options',
+      'Personalised Fitting & Measurements',
     ],
     overview:
-      'Sushrutha Opticals brings together quality eyewear and clinical accuracy under one roof. Working closely with our optometrists and ophthalmologists, our optical desk helps adults, seniors, and children select well-fitting frames and lenses tailored for everyday clarity, digital screen comfort, myopia management, and UV protection.',
+      'Sushrutha Opticals brings together accurate prescription eyewear, comfortable frames, and friendly optical guidance under one roof—working closely with our ophthalmologists and optometrists so you can move seamlessly from your eye check-up to eyewear tailored to your everyday routine.',
     services: [
-      { title: 'Single Vision & Bifocal Lenses', description: 'Accurate distance, reading, and everyday vision correction lenses.' },
-      { title: 'Progressive Lenses', description: 'Seamless multi-distance clarity tailored for comfortable near, intermediate, and far vision.' },
-      { title: 'Pediatric Eyewear', description: 'Lightweight, durable, and comfortable frames designed for active children.' },
-      { title: 'UV & Protective Eyewear', description: 'Anti-glare, photochromic, and UV-protective lenses including post-cataract sunglasses.' },
+      {
+        title: 'Convenient On-Site Location',
+        description: 'Situated right inside the hospital so patients can complete their eye exam and select eyewear in a single visit without traveling elsewhere.',
+      },
+      {
+        title: 'Doctor-Coordinated Prescription Accuracy',
+        description: 'Works closely with our ophthalmologists and optometrists to accurately dispense single-vision, bifocal, progressive, high-power, high-astigmatism, and prism prescriptions.',
+      },
+      {
+        title: 'Frames for Every Age & Style',
+        description: 'Stocks lightweight everyday frames, classic full-rim and rimless designs, flexible kid-friendly styles, comfortable fits for seniors, and UV-protective prescription sunglasses.',
+      },
+      {
+        title: 'Tailored Lens Options',
+        description: 'Offers thin high-index lenses, anti-glare coatings, digital-comfort and blue-light filters, photochromic (light-adaptive) lenses, progressive lenses for seamless distance-to-near vision, and impact-resistant polycarbonate lenses for children and active wear.',
+      },
+      {
+        title: 'Personalised Fitting & Measurements',
+        description: 'Trained opticians take precise pupillary distance and fitting-height measurements and help you choose frames that suit your face shape, prescription strength, and comfort.',
+      },
     ],
     whySushrutha: [
-      { title: 'Verified Optical Accuracy', description: 'Lenses dispensed in coordination with your eye hospital prescription for visual comfort.' },
-      { title: 'Options for Every Budget', description: 'Practical, stylish frames and lens choices suited to individual needs.' },
-      { title: 'Convenient Follow-Up', description: 'Easy frame adjustments and support right at the hospital.' },
+      { title: 'Verified Optical Accuracy', description: 'Dispensed in close coordination with our ophthalmologists and optometrists for everyday visual comfort.' },
+      { title: 'Options for Every Age', description: 'Everyday, rimless, kid-friendly, senior-comfort, and UV-protective prescription sunglasses.' },
+      { title: 'Precision Fitting', description: 'Accurate pupillary distance and fitting-height measurements by trained opticians.' },
     ],
     faqs: [
       {
         question: 'Can I get my glasses made immediately after my eye checkup?',
-        answer: 'Yes. You can bring your prescription directly to Sushrutha Opticals inside the hospital to select frames and place your order with our optical team.',
+        answer: 'Yes. You can bring your prescription directly to Sushrutha Opticals inside the hospital to select frames and place your order in a single visit.',
       },
       {
         question: 'Do you offer eyewear for children and post-cataract patients?',
-        answer: 'Yes. We offer lightweight pediatric frames as well as protective UV sunglasses and updated prescription lenses for patients recovering from cataract or refractive procedures.',
+        answer: 'Yes. We stock flexible kid-friendly styles, impact-resistant polycarbonate lenses, and UV-protective prescription sunglasses.',
       },
     ],
   },
   laboratory: {
-    title: 'Laboratory',
-    heroImage: '/images/sketches/laboratory_sketch.png',
-    badge: 'Diagnostic Support',
+    title: 'Laboratory Services',
+    heroImage: '/images/banners/facility_lab.png',
+    badge: 'In Association with Kanagal Diagnostic Centre',
     heroIntro:
-      'Accurate clinical laboratory support assisting our ophthalmologists in pre-operative clearance, systemic health screening, and targeted ophthalmic evaluations.',
+      'To keep your surgical preparation simple and stress-free, Sushrutha Eye Hospital has tied up with Kanagal Diagnostic Centre to offer routine pre-surgical investigations right inside the same building—so you can complete your required tests and move straight toward your procedure without stepping outside. (Timings: Monday to Saturday, 11:00 AM – 7:30 PM)',
     features: [
-      'Pre-Operative Blood Screening',
-      'Diabetic & Systemic Checks',
-      'Accurate & Timely Reports',
-      'Coordinated Doctor Review',
+      'Trusted Diagnostic Tie-Up',
+      'Routine Pre-Surgical Investigations',
+      'Conveniently in the Same Building',
+      'Seamless Hospital Coordination',
+      'Comfort for Patients & Families',
     ],
     overview:
-      'Our in-house diagnostic laboratory provides essential blood and clinical tests required prior to eye surgeries such as cataract and retinal procedures, as well as investigations supporting uveitis and diabetic eye care. Keeping diagnostics within Sushrutha Eye Hospital ensures smoother appointments and faster clinical decisions.',
+      'Offered in partnership with Kanagal Diagnostic Centre, our on-site laboratory brings reliable pre-surgical diagnostic support directly inside Sushrutha Eye Hospital. Timings: Monday to Saturday, 11:00 AM – 7:30 PM.',
     services: [
-      { title: 'Pre-Surgical Investigations', description: 'Routine blood sugar, complete blood counts, and pre-operative evaluations before eye surgery.' },
-      { title: 'Diabetes Screening', description: 'Blood glucose evaluations that complement diabetic retinopathy and routine eye care.' },
-      { title: 'Targeted Clinical Tests', description: 'Supportive investigations ordered by specialists for inflammatory or systemic eye conditions.' },
-      { title: 'Coordinated Reporting', description: 'Timely results shared smoothly with your treating ophthalmologist to avoid unnecessary delays.' },
+      {
+        title: 'Trusted Diagnostic Tie-Up',
+        description: 'Offered in partnership with Kanagal Diagnostic Centre, bringing reliable laboratory support directly into Sushrutha Eye Hospital.',
+      },
+      {
+        title: 'Routine Pre-Surgical Investigations',
+        description: 'Covers the essential routine investigations required before surgical procedures to help your doctor confirm you are ready for surgery.',
+      },
+      {
+        title: 'Conveniently in the Same Building',
+        description: 'No need to visit an outside laboratory, travel to another building, or carry reports back and forth—everything is completed under one roof.',
+      },
+      {
+        title: 'Seamless Hospital Coordination',
+        description: 'Integrated smoothly with our hospital workflow so your investigation process and reports coordinate easily with your eye doctor and surgical team.',
+      },
+      {
+        title: 'Comfort for Patients & Families',
+        description: 'Reduces extra travel and waiting, making pre-surgery preparation especially convenient for seniors and accompanying attendants.',
+      },
     ],
     whySushrutha: [
-      { title: 'Seamless Care Experience', description: 'Complete your consultation and required pre-op lab tests under one roof.' },
-      { title: 'Strict Hygiene Standards', description: 'Clean sample collection and quality-focused diagnostic protocols.' },
-      { title: 'Timely Turnaround', description: 'Prompt reporting designed to keep your treatment and surgery schedule on track.' },
+      { title: 'Kanagal Diagnostic Centre Tie-Up', description: 'Reliable pre-surgical laboratory testing directly inside the same hospital building.' },
+      { title: 'Mon–Sat: 11:00 AM – 7:30 PM', description: 'Convenient operating hours aligned with surgical evaluation schedules.' },
+      { title: 'Senior-Friendly Convenience', description: 'No extra travel between outside laboratories and the hospital.' },
     ],
     faqs: [
       {
-        question: 'Why are laboratory tests needed before eye surgery?',
-        answer: 'Pre-operative blood tests help confirm general health—such as blood sugar levels and infection status—so your eye surgery can be planned safely.',
+        question: 'What are the Laboratory timings?',
+        answer: 'Our laboratory services (in association with Kanagal Diagnostic Centre) operate Monday to Saturday from 11:00 AM to 7:30 PM.',
       },
       {
-        question: 'Do I need to fast before my lab test?',
-        answer: 'It depends on the test your doctor orders. Please check with our reception or call +91 98807 89722 before your visit for specific preparation instructions.',
+        question: 'Why are laboratory tests needed before eye surgery?',
+        answer: 'Routine pre-surgical investigations help confirm general health so your eye doctor can plan your procedure safely.',
       },
     ],
   },

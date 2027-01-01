@@ -4,32 +4,32 @@ import './FAQ.css';
 
 const faqs = [
   {
-    q: 'Since when has Sushrutha Eye Hospital been serving Mysuru?',
-    a: "Sushrutha Eye Hospital was established in 1993 by Founder Dr. C. A. Padma Prabhu and is among Mysuru's earliest dedicated eye hospitals, offering over three decades of ethical, compassionate, and affordable eye care.",
+    q: 'Which is the number one eye hospital in Mysuru?',
+    a: "Founded in 1993 by Dr. C. A. Padma Prabhu, Sushrutha Eye Hospital is one of Mysuru's earliest and most trusted dedicated eye care centres—known for over 30 years of ethical, comprehensive, and affordable eye care across cataract surgery (3 Lakh+ surgeries), refractive surgery (50K+ surgeries), retina, glaucoma, cornea, uvea, oculoplasty, and paediatric ophthalmology.",
   },
   {
-    q: 'What clinical eye services are available at Sushrutha Eye Hospital?',
-    a: 'We offer comprehensive clinical eye care services: Cataract Surgery, Myopia Treatment, Refractive Surgeries (LASIK & PRK), Glaucoma, Cornea, Retina (including diabetic eye care), Uvea, Pediatric & Squint, Orbit, Oncology and Oculoplasty, and Contact Lens Clinic.',
+    q: 'What services does Sushrutha Eye Hospital (SEH) offer?',
+    a: 'We offer comprehensive clinical eye care including Cataract Surgery, Refractive Surgeries (TransPRK, LASIK Xtra, Phakic IOL), Glaucoma, Cornea & Keratoconus, Retina, Uvea, Pediatric & Squint, Orbit, Oncology and Oculoplasty, and Contact Lens Clinic—plus in-house Sushrutha Pharma, Sushrutha Opticals, Laboratory services, and Our Equipments under one roof.',
   },
   {
-    q: 'Are pharmacy, opticals, and laboratory services available in-house?',
-    a: 'Yes. Sushrutha Pharma, Sushrutha Opticals, and our diagnostic Laboratory are all available under one roof so you can complete consultations, tests, eye drops, and eyewear conveniently in one visit.',
+    q: 'What insurance plans do you accept and what are the payment options?',
+    a: 'We offer cashless treatment facilities through our empanelled health insurance companies (including HDFC ERGO, SBI General, TATA AIG, Star Health, ICICI Lombard, Bajaj General, and more) and 15 leading TPAs. For eligibility, documentation, and payment guidance, visit our Insurance & Cashless page or contact our Insurance Desk (+91-8971705138 / +91-8951175590 / +91-99009 81426).',
   },
   {
-    q: 'Do you provide cataract surgery post-op instructions in Kannada and English?',
-    a: 'Yes. Official post-operative instruction videos in both English and Kannada are available directly on our website—on both the Home page and the Cataract Surgery service page.',
+    q: "What is the hospital's approach to patient care and treatment?",
+    a: 'At Sushrutha, we believe every patient deserves attentive care, accurate diagnosis, and personalised treatment. Our focus is on ethical, transparent, and affordable eye care—explaining options clearly and guiding patients from their first consultation through recovery.',
   },
   {
-    q: 'How can I book an appointment at Sushrutha Eye Hospital?',
-    a: 'Please click any "Book Appointment" button to visit our Contact Us page and send an enquiry, or call us directly at +91 98807 89722 or +91 96112 91937 (also available on WhatsApp at 9880789722).',
+    q: 'Can we visit SEH without appointments?',
+    a: 'Yes, both walk-in visits and prior appointments are welcome during hospital hours (Monday to Saturday: 9:30 AM – 6:30 PM; Sunday: 9:30 AM – 2:00 PM). Calling ahead helps minimise waiting time.',
   },
   {
-    q: 'Do you accept medical insurance and company packages?',
-    a: 'Yes. Sushrutha Eye Hospital offers company packages and medical insurance facilities. Visit our Insurance & Cashless page or call reception at +91 98807 89722 to confirm eligibility before your visit.',
+    q: 'Are there non-surgical options for vision correction?',
+    a: 'Yes. Depending on your eye condition and prescription, non-surgical options include prescription spectacles (available in-house at Sushrutha Opticals) and soft, toric, RGP, scleral, or specialty contact lenses fitted at our Contact Lens Clinic.',
   },
   {
-    q: 'Where is Sushrutha Eye Hospital located?',
-    a: 'We are located at 313, Dewans Road, near Marimallappa College, Dewans mohalla, Chamrajpura, Mysuru, Karnataka 570004.',
+    q: 'How can I schedule an appointment with an eye specialist?',
+    a: 'Click any "Book Appointment" button to visit our Contact Us page and send an enquiry via WhatsApp, or call Appointment Enquiry at +91 98807 89722 or +91 96112 91937.',
   },
 ];
 

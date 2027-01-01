@@ -202,7 +202,7 @@ const ChatBotWidget = () => {
       intent = 'videos';
     } else if (/(address|location|where|map|direction|mysuru|mysore|dewan|phone|number|call|email|contact)/.test(q)) {
       intent = 'location';
-    } else if (/(doctor|dr|founder|padma|pallavi|pranav|team|director)/.test(q)) {
+    } else if (/(doctor|dr|founder|padma|pallavi|team|director)/.test(q)) {
       intent = 'doctors';
     } else if (/(whatsapp|chat|message)/.test(q)) {
       intent = 'whatsapp';
