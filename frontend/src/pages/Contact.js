@@ -115,7 +115,7 @@ const Contact = () => {
 
         <div className="contact-hero-image">
           <img
-            src={process.env.PUBLIC_URL + '/images/contact_hero.png'}
+            src={process.env.PUBLIC_URL + '/images/hospital/hospital_reception.jpg'}
             alt="Sushrutha Eye Hospital Reception"
             onError={(e) => {
               e.target.onerror = null;

@@ -314,7 +314,7 @@ const InsuranceCashless = () => {
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <img
-              src={process.env.PUBLIC_URL + '/images/banners/facility_insurance.png'}
+              src={process.env.PUBLIC_URL + '/images/hospital/counselling_desk.jpg'}
               alt="Insurance & Cashless Desk at Sushrutha Eye Hospital"
               className="ins-hero-img"
             />

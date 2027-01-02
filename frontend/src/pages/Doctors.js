@@ -24,6 +24,24 @@ const Doctors = () => {
             </p>
           </div>
 
+          <div
+            style={{
+              margin: '32px auto 0',
+              maxWidth: '960px',
+              borderRadius: '22px',
+              overflow: 'hidden',
+              border: '1px solid rgba(29, 42, 92, 0.1)',
+              boxShadow: '0 20px 48px rgba(15, 23, 52, 0.12)',
+              background: '#0c1430',
+            }}
+          >
+            <img
+              src={process.env.PUBLIC_URL + '/images/hospital/doctors_group.jpg'}
+              alt="Team of Doctors at Sushrutha Eye Hospital, Mysuru"
+              style={{ width: '100%', maxHeight: '460px', objectFit: 'cover', objectPosition: 'center 28%', display: 'block' }}
+            />
+          </div>
+
           <div style={{ marginTop: '44px' }}>
             <div className="text-center mb-4">
               <h2 className="section-title" style={{ fontSize: 'clamp(1.45rem, 2.3vw, 1.9rem)' }}>

@@ -52,12 +52,29 @@ const DoctorProfile = () => {
                 justifyContent: 'center',
                 minHeight: '280px',
                 color: '#fff',
+                overflow: 'hidden',
               }}
             >
-              <div style={{ textAlign: 'center' }}>
-                <User size={72} style={{ opacity: 0.9, marginBottom: '12px' }} />
-                <p style={{ margin: 0, fontSize: '0.85rem', opacity: 0.8 }}>Official photo to be updated</p>
-              </div>
+              {doctor.image ? (
+                <img
+                  src={process.env.PUBLIC_URL + doctor.image}
+                  alt={doctor.name}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    minHeight: '300px',
+                    maxHeight: '380px',
+                    objectFit: 'cover',
+                    objectPosition: 'center 20%',
+                    display: 'block',
+                  }}
+                />
+              ) : (
+                <div style={{ textAlign: 'center' }}>
+                  <User size={72} style={{ opacity: 0.9, marginBottom: '12px' }} />
+                  <p style={{ margin: 0, fontSize: '0.85rem', opacity: 0.8 }}>Official photo to be updated</p>
+                </div>
+              )}
             </div>
 
             <div className="glass-content-wrapper">
